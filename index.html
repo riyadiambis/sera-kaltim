@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SERA-KALTIM | Cek residu taman</title>
 <meta name="description" content="Purwarupa pendukung keputusan pemanfaatan residu vegetasi taman di Samarinda.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SERA-KALTIM">
+<meta property="og:description" content="Membantu petugas taman memilih olahan residu vegetasi yang aman: kompos, mulsa, atau biochar.">
+<meta property="og:url" content="https://riyadiambis.github.io/sera-kaltim/">
+<meta property="og:image" content="https://riyadiambis.github.io/sera-kaltim/docs/sampul.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -63,7 +69,7 @@
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em">Riwayat terakhir</h2>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h2 style="margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em">Riwayat terakhir</h2><button onclick="{{ keRiwayat }}" style="min-height: 48px; margin: -12px 0; padding: 0 4px; border: 0; background: transparent; color: #1F5A17; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Lihat semua ({{jumlahRiwayat}})</button></div>
 <div style="display: flex; flex-direction: column; gap: 3px">
 <sc-for list="{{ riwayat }}" as="r">
 <button onclick="{{ r.buka }}" style="width: 100%; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 60px; box-sizing: border-box; padding: 6px 14px; background: #FFFFFF; border-radius: {{ r.sudut }}">
@@ -73,7 +79,7 @@
 </button>
 </sc-for>
 </div>
-<button onclick="{{ keRiwayat }}" style="min-height: 48px; border: 0; border-radius: 24px; background: #DDE8CC; color: #1F5A17; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Lihat semua dan unduh ({{jumlahRiwayat}})</button>
+
 </section>
 </div>
 </sc-if>

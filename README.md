@@ -1,33 +1,73 @@
+![Tiga layar SERA-KALTIM: memilih bahan, hasil rekomendasi mulsa, dan bahan yang ditahan](docs/sampul.png)
+
 # SERA-KALTIM
 
-Purwarupa web untuk membantu petugas memilih pemanfaatan residu vegetasi taman di Samarinda: kompos, mulsa, atau biochar.
+[![Uji aturan](https://github.com/riyadiambis/sera-kaltim/actions/workflows/uji.yml/badge.svg)](https://github.com/riyadiambis/sera-kaltim/actions/workflows/uji.yml)
 
-Status: **menunggu pengecekan tim**. Skor berasal dari rentang literatur, belum data lapangan Samarinda. Tiga catatan awal di riwayat adalah data contoh.
+Aplikasi web untuk membantu petugas taman di Samarinda menentukan nasib daun, rumput, ranting, dan cabang hasil pemangkasan. Aplikasi memeriksa keamanan bahan lebih dulu, lalu membandingkan tiga pilihan olahan: kompos, mulsa, dan biochar.
 
-## Isi berkas
+**[Coba aplikasinya](https://riyadiambis.github.io/sera-kaltim/)** · [Lihat hasil uji aturan](https://riyadiambis.github.io/sera-kaltim/uji.html)
 
-| Berkas | Isi |
-| --- | --- |
-| `aturan.js` | Aturan R1-R10, rentang literatur, dan uji 1.000 putaran |
-| `skenario.js`, `uji.html` | Sepuluh skenario uji dan halaman hasilnya |
-| `index.html`, `gaya.css` | Tampilan |
-| `app.js`, `tampilan.js` | Alur layar dan mesin tampilan |
+> **In English:** a mobile web decision-support prototype for urban green waste in Samarinda, Indonesia. Fixed safety rules screen each batch first. Only batches that pass are ranked between compost, mulch, and biochar with multi-criteria analysis and a 1,000-run sensitivity test. Built with plain JavaScript, no runtime dependencies.
 
-Riwayat hanya tersimpan di browser masing-masing, tidak dikirim ke server. Unduh CSV dari layar Semua riwayat untuk membagikannya.
+Status: purwarupa. Skor berasal dari literatur dan belum dikalibrasi dengan data lapangan Samarinda.
 
-## Keamanan dan batasnya
+## Masalah yang diselesaikan
 
-- Tidak memuat apa pun dari situs lain. Font disimpan di `font/`, dan aturan CSP menolak skrip dari luar.
-- Catatan yang rusak atau bentuknya salah dibuang saat dibaca. Isian ditampilkan sebagai teks biasa.
-- `sw.js` membuat aplikasi bisa dibuka tanpa internet setelah pernah dibuka sekali. Versi terbaru tetap didahulukan.
-- Belum ada login dan penyimpanan bersama. Siapa pun yang memegang HP-nya bisa membaca dan menghapus riwayat.
-- R11 (gagal uji mutu) belum diterapkan, menyusul saat uji berdampingan.
+Residu taman bisa menjadi produk yang berguna, tetapi bahan yang tercampur oli, sampah, atau penyakit tanaman tidak boleh ikut diolah. Jika semua pertimbangan langsung dijumlahkan menjadi satu skor, biaya yang murah bisa menutupi bahan yang berbahaya.
 
-## Mencoba dan menguji
+SERA-KALTIM memisahkan keduanya. Bahan yang gagal pemeriksaan keamanan langsung ditahan dan tidak pernah diberi skor.
 
-Buka `index.html` di browser. Untuk uji otomatis: `node tests/uji.js`.
+## Tampilan
 
-## Cara skor dihitung
+| 1. Pilih bahan | 2. Cek keamanan | 3. Baca hasil |
+| :---: | :---: | :---: |
+| <img src="docs/2-bahan.png" alt="Layar memilih jenis bahan, lokasi, berat, dan kondisi" width="100%"> | <img src="docs/3-cek-keamanan.png" alt="Layar pertanyaan keamanan bahan" width="100%"> | <img src="docs/4-hasil.png" alt="Layar hasil dengan rekomendasi mulsa dan perbandingan skor" width="100%"> |
+
+| Bahan ditahan | Rincian catatan | Statistik |
+| :---: | :---: | :---: |
+| <img src="docs/5-ditahan.png" alt="Layar bahan ditahan karena tercampur sampah" width="100%"> | <img src="docs/6-rincian.png" alt="Layar rincian satu catatan beserta jawaban keamanannya" width="100%"> | <img src="docs/7-statistik.png" alt="Layar statistik pemenang untuk tiap prioritas" width="100%"> |
+
+Lokasi dan catatan pada gambar adalah data contoh.
+
+## Fitur
+
+- **Penyaringan keamanan** dengan aturan tetap, sehingga setiap keputusan bisa diperiksa.
+- **Rekomendasi beserta alasannya**, termasuk pilihan yang dicoret dan langkah berikutnya.
+- **Uji kestabilan** 1.000 putaran yang mengacak bobot dan skor bersamaan.
+- **Riwayat yang bisa ditelusuri** sampai jawaban, alat, dan aturan yang aktif, serta bisa diunduh sebagai CSV.
+- **Bisa dipakai tanpa internet** setelah pernah dibuka sekali.
+
+## Cara kerja
+
+```mermaid
+flowchart LR
+    A[Catat bahan] --> B{Aman?}
+    B -- Tidak --> T[Ditahan]
+    B -- Ya --> C{Alat tersedia?}
+    C -- Tidak ada pilihan --> T
+    C -- Ada --> D[Bandingkan skor]
+    D --> E[Uji 1.000 putaran]
+    E --> F[Rekomendasi dan alasan]
+```
+
+| Kode | Kondisi | Keputusan |
+| --- | --- | --- |
+| R1 | Asal bahan tidak diketahui | Ditahan |
+| R2 | Tercampur sampah, oli, atau bahan kimia | Ditahan |
+| R3 | Ada gejala penyakit atau hama | Ditahan |
+| R4 | Berasal dari tepi jalan | Lanjut, dengan tanda uji logam berat |
+| R5 | Banyak tanah atau pasir menempel | Biochar dicoret |
+| R6 | Tidak ada alat pirolisis | Biochar dicoret |
+| R7 | Tidak ada tempat pengomposan | Kompos dicoret |
+| R8 | Ranting atau cabang tanpa mesin pencacah | Kompos dan mulsa dicoret |
+| R9 | Tidak ada pilihan yang tersisa | Ditahan |
+| R10 | Jawaban "Tidak tahu" pada R2 atau R3 | Ditahan |
+
+R11, untuk produk yang gagal uji mutu, menyusul karena memerlukan hasil laboratorium.
+
+<details>
+<summary><strong>Cara skor dihitung dan sumber datanya</strong></summary>
 
 Setiap jalur dinilai 1 sampai 5 pada empat kriteria. Biaya dan emisi dihitung lurus dari nilai terbaik (5) ke terburuk (1). Rekomendasi memakai titik tengah rentang dan bobot setara. Kestabilan dihitung dari 1.000 putaran yang mengacak bobot dan skor bersamaan.
 
@@ -39,3 +79,45 @@ Setiap jalur dinilai 1 sampai 5 pada empat kriteria. Biaya dan emisi dihitung lu
 Mutu hasil dan kebutuhan taman adalah penilaian ordinal rancangan tim. Batas atas emisi mulsa (100) adalah asumsi. Biaya biochar dihitung dari biaya per ton produk dikali rendemen 28% dan 20%.
 
 TPA hanya pembanding. Biayanya dianggap paling baik, dan emisinya sekitar 400 kg CO2e per ton (Nordahl et al., 2020).
+
+</details>
+
+## Pengujian
+
+- 10 skenario keputusan sesuai dengan hasil yang diharapkan.
+- 46.656 kombinasi masukan diperiksa, tanpa pelanggaran aturan.
+- Pengujian ini memeriksa aturan aplikasi, bukan mutu produk atau kinerja di lapangan.
+
+![Halaman uji yang menunjukkan 10 dari 10 skenario sesuai](docs/8-halaman-uji.png)
+
+## Teknologi
+
+HTML, CSS, dan JavaScript tanpa framework dan tanpa proses build. Data disimpan di `localStorage`, mode tanpa internet memakai service worker, dan aplikasi diterbitkan lewat GitHub Pages.
+
+| Berkas | Isi |
+| --- | --- |
+| `aturan.js` | Aturan, rentang literatur, dan uji 1.000 putaran |
+| `app.js`, `tampilan.js` | Alur layar dan mesin tampilan |
+| `index.html`, `gaya.css` | Tampilan |
+| `sw.js` | Mode tanpa internet |
+| `skenario.js`, `tests/uji.js`, `uji.html` | Skenario dan pengujian |
+
+## Menjalankan di komputer sendiri
+
+```bash
+git clone https://github.com/riyadiambis/sera-kaltim.git
+cd sera-kaltim
+python3 -m http.server 8000   # buka http://localhost:8000
+node tests/uji.js             # jalankan pengujian
+```
+
+## Privasi dan batasan
+
+- Catatan hanya tersimpan di browser masing-masing dan tidak dikirim ke server.
+- Belum ada login. Siapa pun yang memegang perangkatnya bisa membaca dan menghapus riwayat.
+- Tidak ada skrip, font, atau pelacak dari situs lain.
+- Hasilnya berarti lolos penyaringan awal, bukan jaminan bahwa bahan aman.
+
+## Pengembang
+
+Aplikasi dikembangkan oleh **Rahmat Riyadi** ([GitHub](https://github.com/riyadiambis), [LinkedIn](https://www.linkedin.com/in/riyadi-ofisharu)), mahasiswa Informatika Universitas Mulawarman. Konsep SERA-KALTIM disusun bersama tim.
