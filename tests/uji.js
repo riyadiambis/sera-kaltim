@@ -1,0 +1,28 @@
+// Jalankan: node tests/uji.js
+const S = require('../aturan.js'), U = require('../skenario.js');
+let gagal = 0;
+const lapor = (ok, teks) => { if (!ok) gagal++; console.log((ok ? 'SESUAI ' : 'GAGAL  ') + teks); };
+U.jalankan(S.putuskan).forEach((s, i) => lapor(s.sesuai, `${i + 1}. ${s.nama} -> ${s.hasil.status}${s.hasil.pilihan ? ' ' + s.hasil.pilihan : ''} [${s.muncul}]`));
+
+// Periksa SEMUA kombinasi masukan terhadap aturan pokok
+let n = 0, langgar = 0;
+const J = ['ya', 'tidak', 'tt'], B = [true, false];
+for (const bahan of Object.keys(S.SKOR)) for (const kondisi of ['kering', 'basah'])
+for (const asal of J) for (const campur of J) for (const sakit of J) for (const jalan of J) for (const tanah of J)
+for (const pencacah of B) for (const komposter of B) for (const pirolisis of B) {
+  const d = { bahan, kondisi, asal, campur, sakit, jalan, tanah, pencacah, komposter, pirolisis };
+  const h = S.putuskan(d); n++;
+  const amanDasar = asal === 'ya' && campur === 'tidak' && sakit === 'tidak';
+  const kayu = bahan === 'ranting' || bahan === 'cabang';
+  const layak = [komposter && (!kayu || pencacah) && 'kompos', (!kayu || pencacah) && 'mulsa', pirolisis && tanah === 'tidak' && 'biochar'].filter(Boolean);
+  const harus = !amanDasar ? 'ditahan' : layak.length ? 'lolos' : 'tanpa-jalur';
+  let ok = h.status === harus;
+  if (h.status === 'lolos') ok = ok && h.layak.join() === layak.join() && layak.includes(h.pilihan) && h.peringkat[0].nilai >= h.peringkat[h.peringkat.length - 1].nilai && (h.tanda.length === 1) === (jalan !== 'tidak');
+  if (h.status !== 'lolos') ok = ok && h.pilihan === undefined && h.stabil === undefined;
+  if (JSON.stringify(h) !== JSON.stringify(S.putuskan(d))) ok = false;
+  if (!ok) langgar++;
+}
+lapor(langgar === 0, `${n} kombinasi masukan diperiksa, ${langgar} melanggar aturan`);
+lapor(S.BOBOT.length === 1000 && S.BOBOT.every((w) => Math.abs(w[0] + w[1] + w[2] + w[3] - 1) < 1e-9), '1.000 bobot, masing-masing berjumlah 100%');
+lapor(S.putuskan({ ...U.aman, sakit: null }).status === 'belum', 'Pertanyaan kosong tidak menghasilkan rekomendasi');
+process.exit(gagal ? 1 : 0);

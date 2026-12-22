@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Uji aturan | SERA-KALTIM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+body { margin: 0; background: #EFF4E3; color: #16210F; font: 500 16px/1.5 'Plus Jakarta Sans', system-ui, sans-serif; padding: 28px 20px 48px; }
+.isi { max-width: 860px; margin: auto; }
+h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.03em; margin: 12px 0 8px; }
+a { color: #1F5A17; font-weight: 700; }
+.gulir { overflow-x: auto; background: #fff; border-radius: 24px; padding: 6px 18px; margin-top: 20px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid #DDE8CC; vertical-align: top; }
+tr:last-child td { border: 0; }
+.ok { color: #1F5A17; font-weight: 800; } .no { color: #A83A08; font-weight: 800; }
+</style>
+</head>
+<body><div class="isi">
+<a href="./">Kembali ke aplikasi</a>
+<h1>Uji aturan penyaringan</h1>
+<div id="ringkas"></div>
+<div class="gulir"><table><thead><tr><th>No.</th><th>Skenario</th><th>Hasil yang seharusnya</th><th>Aturan aktif</th><th>Hasil uji</th></tr></thead><tbody id="baris"></tbody></table></div>
+<p>Pengujian ini memeriksa aturan aplikasi, bukan mutu produk atau kinerja di lapangan.</p>
+</div>
+<script src="aturan.js"></script>
+<script src="skenario.js"></script>
+<script>
+const hasil = SERA_UJI.jalankan(SERA.putuskan);
+document.getElementById('ringkas').textContent = hasil.filter((h) => h.sesuai).length + ' dari ' + hasil.length + ' skenario sesuai. Dihitung langsung saat halaman ini dibuka.';
+hasil.forEach((h, i) => {
+  const tr = document.createElement('tr');
+  [i + 1, h.nama, h.harus, h.muncul.join(', ') || 'Tidak ada', h.sesuai ? 'Sesuai' : 'Tidak sesuai'].forEach((x, n) => { const td = document.createElement('td'); td.textContent = x; if (n === 4) td.className = h.sesuai ? 'ok' : 'no'; tr.append(td); });
+  document.getElementById('baris').append(tr);
+});
+</script>
+</body></html>

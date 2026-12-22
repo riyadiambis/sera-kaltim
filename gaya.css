@@ -1,0 +1,31 @@
+* { -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { background: #EFF4E3; color: #16210F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 500; }
+.hp { height: 100vh; height: 100dvh; }
+#app { height: 100%; }
+.info { display: none; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #16210F; outline-offset: 2px; }
+h1:focus { outline: none; }
+button:disabled { cursor: not-allowed !important; }
+input::placeholder { color: #5B6754; font-weight: 500; opacity: 1; }
+
+@media (min-width: 600px) {
+  body { background: #CFE3BB; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px 88px; min-height: 100vh; height: auto; box-sizing: border-box; padding: 28px 24px; }
+  .hp { flex: none; width: 390px; height: min(844px, calc(100vh - 80px)); min-height: 620px; padding: 12px; border-radius: 52px; background: #16210F; }
+  #app { border-radius: 40px; overflow: hidden; }
+}
+@media (min-width: 960px) {
+  .info { display: flex; flex-direction: column; gap: 24px; flex: 0 1 440px; }
+  .info p { margin: 0; font-size: 18px; line-height: 1.5; color: #33402C; }
+  .info .merek { font-size: 18px; font-weight: 800; color: #1F5A17; }
+  .info .judul { font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.035em; color: #16210F; text-wrap: balance; }
+  .info .kecil { font-size: 15px; }
+  .info a { color: #1F5A17; font-weight: 700; }
+  .qr { display: flex; align-items: center; gap: 20px; background: #EDF4E4; border-radius: 26px; padding: 18px; font-size: 17px; line-height: 1.45; }
+  .qr img { border-radius: 12px; background: #fff; flex: none; }
+}
+
+/* HP sangat sempit: perkecil seluruh tampilan secara seragam */
+@media (max-width: 374px) {
+  #app { zoom: 0.84; }
+}
