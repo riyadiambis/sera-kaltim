@@ -27,5 +27,6 @@ input::placeholder { color: #5B6754; font-weight: 500; opacity: 1; }
 
 /* HP sangat sempit: perkecil seluruh tampilan secara seragam */
 @media (max-width: 374px) {
-  #app { zoom: 0.84; }
+  #app { zoom: 0.8; }
 }
+#app button { white-space: nowrap; }
