@@ -1,3 +1,4 @@
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('font/jakarta.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
 * { -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
 body { background: #EFF4E3; color: #16210F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 500; }
@@ -30,3 +31,5 @@ input::placeholder { color: #5B6754; font-weight: 500; opacity: 1; }
   #app { zoom: 0.8; }
 }
 #app button { white-space: nowrap; }
+input[type=number] { appearance: textfield; -moz-appearance: textfield; }
+input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; margin: 0; }

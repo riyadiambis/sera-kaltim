@@ -69,7 +69,7 @@
     // Tahap 1: keamanan. Satu saja gagal, bahan ditahan dan skor tidak dihitung.
     const sebab = [];
     if (d.asal !== 'ya') sebab.push({ kode: 'R1', teks: 'Asal bahan tidak diketahui.', langkah: 'Telusuri dan catat asal bahannya' });
-    if (d.campur === 'ya') sebab.push({ kode: 'R2', teks: 'Bahan tercampur sampah, oli, atau bahan kimia.', langkah: 'Pisahkan, lalu lapor ke pengawas' });
+    if (d.campur === 'ya') sebab.push({ kode: 'R2', teks: 'Bahan tercampur sampah, oli, atau bahan kimia.', langkah: 'Lapor ke pengawas sebelum bahan dipilah' });
     if (d.campur === 'tt') sebab.push({ kode: 'R10', teks: 'Belum pasti apakah bahan tercampur sampah atau bahan kimia.', langkah: 'Periksa isi tumpukan, lalu cek ulang' });
     if (d.sakit === 'ya') sebab.push({ kode: 'R3', teks: 'Ada gejala penyakit atau hama.', langkah: 'Jauhkan dari tanaman sehat dan minta pemeriksaan' });
     if (d.sakit === 'tt') sebab.push({ kode: 'R10', teks: 'Belum pasti apakah bahan membawa penyakit atau hama.', langkah: 'Minta bantuan memeriksa gejala tanaman, lalu cek ulang' });

@@ -2,7 +2,7 @@
 
 Purwarupa web untuk membantu petugas memilih pemanfaatan residu vegetasi taman di Samarinda: kompos, mulsa, atau biochar.
 
-Status: **menunggu pengecekan tim**. Skor berasal dari rentang literatur, belum data lapangan Samarinda. Riwayat masih data contoh.
+Status: **menunggu pengecekan tim**. Skor berasal dari rentang literatur, belum data lapangan Samarinda. Tiga catatan awal di riwayat adalah data contoh.
 
 ## Isi berkas
 
@@ -13,7 +13,15 @@ Status: **menunggu pengecekan tim**. Skor berasal dari rentang literatur, belum 
 | `index.html`, `gaya.css` | Tampilan |
 | `app.js`, `tampilan.js` | Alur layar dan mesin tampilan |
 
-Riwayat hanya tersimpan di browser masing-masing, tidak dikirim ke server.
+Riwayat hanya tersimpan di browser masing-masing, tidak dikirim ke server. Unduh CSV dari layar Semua riwayat untuk membagikannya.
+
+## Keamanan dan batasnya
+
+- Tidak memuat apa pun dari situs lain. Font disimpan di `font/`, dan aturan CSP menolak skrip dari luar.
+- Catatan yang rusak atau bentuknya salah dibuang saat dibaca. Isian ditampilkan sebagai teks biasa.
+- `sw.js` membuat aplikasi bisa dibuka tanpa internet setelah pernah dibuka sekali. Versi terbaru tetap didahulukan.
+- Belum ada login dan penyimpanan bersama. Siapa pun yang memegang HP-nya bisa membaca dan menghapus riwayat.
+- R11 (gagal uji mutu) belum diterapkan, menyusul saat uji berdampingan.
 
 ## Mencoba dan menguji
 

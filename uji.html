@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Uji aturan | SERA-KALTIM</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="font/font.css">
 <style>
 body { margin: 0; background: #EFF4E3; color: #16210F; font: 500 16px/1.5 'Plus Jakarta Sans', system-ui, sans-serif; padding: 28px 20px 48px; }
 .isi { max-width: 860px; margin: auto; }
@@ -27,13 +28,5 @@ tr:last-child td { border: 0; }
 </div>
 <script src="aturan.js"></script>
 <script src="skenario.js"></script>
-<script>
-const hasil = SERA_UJI.jalankan(SERA.putuskan);
-document.getElementById('ringkas').textContent = hasil.filter((h) => h.sesuai).length + ' dari ' + hasil.length + ' skenario sesuai. Dihitung langsung saat halaman ini dibuka.';
-hasil.forEach((h, i) => {
-  const tr = document.createElement('tr');
-  [i + 1, h.nama, h.harus, h.muncul.join(', ') || 'Tidak ada', h.sesuai ? 'Sesuai' : 'Tidak sesuai'].forEach((x, n) => { const td = document.createElement('td'); td.textContent = x; if (n === 4) td.className = h.sesuai ? 'ok' : 'no'; tr.append(td); });
-  document.getElementById('baris').append(tr);
-});
-</script>
+<script src="halaman-uji.js"></script>
 </body></html>
