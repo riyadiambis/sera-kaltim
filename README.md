@@ -120,4 +120,4 @@ node tests/uji.js             # jalankan pengujian
 
 ## Pengembang
 
-Aplikasi dikembangkan oleh **Rahmat Riyadi** ([GitHub](https://github.com/riyadiambis), [LinkedIn](https://www.linkedin.com/in/riyadi-ofisharu)), mahasiswa Informatika Universitas Mulawarman. Konsep SERA-KALTIM disusun bersama tim.
+Arah produk, aturan, dan pengujian aplikasi dipimpin oleh **Rahmat Riyadi** ([GitHub](https://github.com/riyadiambis), [LinkedIn](https://www.linkedin.com/in/riyadi-ofisharu)), mahasiswa Informatika Universitas Mulawarman. Konsep SERA-KALTIM disusun bersama tim. Kode ditulis dengan bantuan Claude, asisten AI dari Anthropic.
