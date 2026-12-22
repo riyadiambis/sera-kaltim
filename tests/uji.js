@@ -7,10 +7,10 @@ U.jalankan(S.putuskan).forEach((s, i) => lapor(s.sesuai, `${i + 1}. ${s.nama} ->
 // Periksa SEMUA kombinasi masukan terhadap aturan pokok
 let n = 0, langgar = 0;
 const J = ['ya', 'tidak', 'tt'], B = [true, false];
-for (const bahan of Object.keys(S.SKOR)) for (const kondisi of ['kering', 'basah'])
+for (const bahan of Object.keys(S.COCOK)) for (const butuh of Object.keys(S.BUTUH)) for (const kondisi of ['kering', 'basah'])
 for (const asal of J) for (const campur of J) for (const sakit of J) for (const jalan of J) for (const tanah of J)
 for (const pencacah of B) for (const komposter of B) for (const pirolisis of B) {
-  const d = { bahan, kondisi, asal, campur, sakit, jalan, tanah, pencacah, komposter, pirolisis };
+  const d = { bahan, butuh, kondisi, asal, campur, sakit, jalan, tanah, pencacah, komposter, pirolisis };
   const h = S.putuskan(d); n++;
   const amanDasar = asal === 'ya' && campur === 'tidak' && sakit === 'tidak';
   const kayu = bahan === 'ranting' || bahan === 'cabang';
@@ -23,6 +23,7 @@ for (const pencacah of B) for (const komposter of B) for (const pirolisis of B) 
   if (!ok) langgar++;
 }
 lapor(langgar === 0, `${n} kombinasi masukan diperiksa, ${langgar} melanggar aturan`);
-lapor(S.BOBOT.length === 1000 && S.BOBOT.every((w) => Math.abs(w[0] + w[1] + w[2] + w[3] - 1) < 1e-9), '1.000 bobot, masing-masing berjumlah 100%');
+lapor(S.PUTARAN.length === 1000 && S.PUTARAN.every((p) => Math.abs(p.bobot.reduce((a, b) => a + b) - 1) < 1e-9), '1.000 putaran, bobot masing-masing berjumlah 100%');
 lapor(S.putuskan({ ...U.aman, sakit: null }).status === 'belum', 'Pertanyaan kosong tidak menghasilkan rekomendasi');
+lapor(S.putuskan({ ...U.aman, butuh: null }).status === 'belum', 'Kebutuhan taman yang kosong tidak menghasilkan rekomendasi');
 process.exit(gagal ? 1 : 0);

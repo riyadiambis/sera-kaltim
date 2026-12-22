@@ -1,5 +1,5 @@
 (() => {
-  const { JALUR, KRITERIA, SKOR, PSEL, RATA, PERTANYAAN, nilai, terbaik, menang, putuskan } = window.SERA;
+  const { JALUR, KRITERIA, BUTUH, TPA, RATA, PERTANYAAN, tengah, nilai, terbaik, menang, putuskan } = window.SERA;
   const BAHAN = {
     daun: { nama: 'Daun', warna: '#FBE6AE' }, rumput: { nama: 'Rumput', warna: '#D3EBB4' },
     ranting: { nama: 'Ranting', warna: '#F5D9BF' }, cabang: { nama: 'Cabang', warna: '#E9DDCB' }
@@ -27,8 +27,8 @@
   };
   const tulis = (log) => { try { log ? localStorage.setItem(SIMPANAN, JSON.stringify(log)) : localStorage.removeItem(SIMPANAN); } catch { /* abaikan */ } };
 
-  const KOSONG = { lokasi: '', berat: 100, kondisi: 'kering', asal: null, campur: null, sakit: null, jalan: null, tanah: null };
-  let S = { screen: 'beranda', bahan: 'ranting', ...KOSONG, pencacah: true, komposter: true, pirolisis: false, masuk: true, log: muat() };
+  const KOSONG = { lokasi: '', berat: 100, kondisi: 'kering', asal: null, campur: null, sakit: null, jalan: null, tanah: null, butuh: null };
+  let S = { screen: 'beranda', bahan: 'ranting', ...KOSONG, pencacah: true, komposter: true, pirolisis: false, masuk: true, statButuh: 'pupuk', log: muat() };
   let jeda;
   const set = (o) => () => ubah(o);
   const TANYA = {
@@ -55,7 +55,7 @@
     };
     const tahanLangkah = h.status === 'ditahan' ? ['Beri tanda "ditahan" dan pisahkan dari bahan lain', ...h.sebab.map((x) => x.langkah)] : ['Simpan di tempat kering dan terpisah', 'Pinjam alat atau kirim ke fasilitas lain', 'Cek ulang setelah alat tersedia'];
     const skor = lolos ? h.peringkat.map((x) => ({ nama: JALUR[x.jalur], nilai: x.nilai, warna: WARNA[x.jalur], tebal: x.jalur === j ? '20px' : '12px' }))
-      .concat([{ nama: 'PSEL', nilai: Math.round(nilai(PSEL, RATA)), warna: '#A9B1A2', tebal: '12px' }]).map((x) => ({ ...x, lebar: S.masuk ? x.nilai + '%' : '0%' })) : [];
+      .concat([{ nama: 'TPA', nilai: Math.round(nilai(TPA, RATA)), warna: '#A9B1A2', tebal: '12px' }]).map((x) => ({ ...x, lebar: S.masuk ? x.nilai + '%' : '0%' })) : [];
 
     const tanya = PERTANYAAN.map((k, i) => {
       const q = TANYA[k], v = S[k], tahan = q.tahan.includes(v), pesan = q.pesan[v];
@@ -64,9 +64,10 @@
         kolom: opsi.length === 2 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr)',
         pilihan: opsi.map(([nilaiJ, nama], n) => { const on = v === nilaiJ; return { nama, aktif: on, bentuk: sambung(n, opsi.length, on), latar: on ? (tahan ? '#B0400B' : pesan ? '#7A5200' : HIJAU) : DIAM, warna: on ? '#FFFFFF' : TINTA, pilih: set({ [k]: nilaiJ }) }; }) };
     });
-    const terjawab = PERTANYAAN.filter((k) => S[k]).length, belum = terjawab < PERTANYAAN.length;
+    const pilihButuh = (v, kunci) => Object.keys(BUTUH).map((k, i) => { const on = v === k; return { nama: BUTUH[k].nama, aktif: on, bentuk: sambung(i, 3, on), latar: on ? HIJAU : DIAM, warna: on ? '#FFFFFF' : TINTA, pilih: set({ [kunci]: k }) }; });
+    const wajib = [...PERTANYAAN, 'butuh'], terjawab = wajib.filter((k) => S[k]).length, belum = terjawab < wajib.length;
 
-    const semua = Object.keys(JALUR), n = menang(SKOR[S.bahan], semua);
+    const semua = Object.keys(JALUR), n = menang(S.bahan, S.statButuh, semua), tabelStat = tengah(S.bahan, S.statButuh);
     const top = semua.reduce((a, x) => (n[x] > n[a] ? x : a), semua[0]);
     const pct = {};
     semua.forEach((x) => { pct[x] = Math.round(n[x] / 10); });
@@ -93,7 +94,7 @@
       },
       lokasi: S.lokasi, ketikLokasi: (e) => ubah({ lokasi: e.target.value }), kosongLokasi: !lokasi,
       teksLanjut: lokasi ? 'Lanjut cek keamanan' : 'Isi lokasinya dulu', latarLanjut: lokasi ? HIJAU : '#C9D3BC', warnaLanjut: lokasi ? '#FFFFFF' : '#3B4635',
-      belumLengkap: belum, teksHasil: belum ? `Jawab semua dulu (${terjawab}/${PERTANYAAN.length})` : 'Lihat hasil', latarHasil: belum ? '#C9D3BC' : HIJAU, warnaHasil: belum ? '#3B4635' : '#FFFFFF',
+      belumLengkap: belum, teksHasil: belum ? `Jawab semua dulu (${terjawab}/${wajib.length})` : 'Lihat hasil', latarHasil: belum ? '#C9D3BC' : HIJAU, warnaHasil: belum ? '#3B4635' : '#FFFFFF',
       total: total.toLocaleString('id-ID'), diolah: diolah.toLocaleString('id-ID'), persenTeks: Math.round(bagian * 100) + '%', gel: gelombang(3 + bagian * 300), gelTrack: Math.min(303, 3 + bagian * 300 + 14).toFixed(0),
       bahanList: Object.keys(BAHAN).map((k, i) => {
         const on = k === S.bahan;
@@ -106,11 +107,11 @@
       bisaReset: S.log !== CONTOH, reset: () => { tulis(null); ubah({ log: CONTOH }); },
       berat: S.berat, kurang: set({ berat: Math.max(25, S.berat - 25) }), tambah: set({ berat: Math.min(5000, S.berat + 25) }),
       kondisiList: [['kering', 'Kering'], ['basah', 'Basah']].map(([k, nama], i) => ({ nama, bentuk: sambung(i, 2, S.kondisi === k), aktif: S.kondisi === k, pilih: set({ kondisi: k }), latar: S.kondisi === k ? HIJAU : DIAM, warna: S.kondisi === k ? '#FFFFFF' : TINTA })),
-      ringkas: `${B.nama.toLowerCase()} ${S.berat} kg`, tanya,
+      ringkas: `${B.nama.toLowerCase()} ${S.berat} kg`, tanya, butuhList: pilihButuh(S.butuh, 'butuh'), statButuhList: pilihButuh(S.statButuh, 'statButuh'),
       alatList: [['pencacah', 'Mesin pencacah'], ['komposter', 'Tempat pengomposan'], ['pirolisis', 'Alat pirolisis']].map(([k, nama], i) => ({ nama, ada: S[k], ubah: set({ [k]: !S[k] }), sudut: susun(i, 3), sakelar: S[k] ? 'radial-gradient(circle at 41px 17px, #FFFFFF 0 12px, transparent 12.6px) #2A7420' : 'radial-gradient(circle at 17px 17px, #55614E 0 8px, transparent 8.6px) #DDE8CC' })),
       lolos, tahan: !lolos, nomor,
       juara: lolos ? { nama: JALUR[j], ukuran: j === 'mulsa' ? '58px' : '45px', icon: '#g-' + j, alasan: alasan[j], langkah: langkah[j] } : { nama: '', ukuran: '45px', icon: '#g-mulsa', alasan: '', langkah: [] },
-      teksStabil: !lolos ? '' : h.layak.length === 1 ? 'Satu-satunya jalur yang memenuhi syarat' : `Kestabilan ${h.stabil >= 80 ? 'tinggi' : h.stabil >= 60 ? 'sedang' : 'rendah'}, unggul di ${h.stabil}% uji bobot`,
+      teksStabil: !lolos ? '' : h.layak.length === 1 ? 'Satu-satunya jalur yang memenuhi syarat' : `Kestabilan ${h.stabil >= 80 ? 'tinggi' : h.stabil >= 60 ? 'sedang' : 'rendah'}, unggul di ${h.stabil > 99 && h.stabil < 100 ? 'lebih dari 99' : Math.round(h.stabil)}% uji`,
       skor, adaTanda: lolos && h.tanda.length > 0, tandaTeks: lolos && h.tanda[0] ? h.tanda[0].teks : '',
       adaCoret: lolos && h.coret.length > 0, coret: (h.coret || []).map((c) => ({ ...c, nama: JALUR[c.jalur] })),
       tahanJudul: h.status === 'tanpa-jalur' ? 'Belum ada jalur' : 'Ditahan dulu', tahanSebab: h.sebab || [], tahanLangkah: lolos || h.status === 'belum' ? [] : tahanLangkah,
@@ -122,7 +123,7 @@
       },
       stTop: { nama: JALUR[top], teks: pct[top] + '%' },
       stBar: semua.map((x, i) => ({ label: `${JALUR[x]} ${pct[x]}%`, persen: Math.max(pct[x], 1), sudut: sambung(i, 3, false).replaceAll('30px', '22px').replaceAll('10px', '6px'), warna: { ...WARNA, kompos: '#C48A4C', biochar: '#DDE8CC' }[x] })),
-      stSken: KRITERIA.map((nama, i) => { const w = terbaik(SKOR[S.bahan], semua, [0, 1, 2, 3].map((q) => (q === i ? 0.7 : 0.1))); return { nama, juara: JALUR[w], icon: '#g-' + w, sudut: susun(i, 4) }; })
+      stSken: KRITERIA.map((nama, i) => { const w = terbaik(tabelStat, semua, [0, 1, 2, 3].map((q) => (q === i ? 0.7 : 0.1))); return { nama, juara: JALUR[w], icon: '#g-' + w, sudut: susun(i, 4) }; })
     };
   }
   const cetakan = document.getElementById('cetakan'), wadah = document.getElementById('app');

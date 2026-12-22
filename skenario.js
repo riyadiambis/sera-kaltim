@@ -1,6 +1,6 @@
 // Sepuluh skenario uji dari PRD
 (function (akar) {
-  const aman = { bahan: 'ranting', kondisi: 'kering', asal: 'ya', campur: 'tidak', sakit: 'tidak', jalan: 'tidak', tanah: 'tidak', pencacah: true, komposter: true, pirolisis: true };
+  const aman = { bahan: 'ranting', butuh: 'penutup', kondisi: 'kering', asal: 'ya', campur: 'tidak', sakit: 'tidak', jalan: 'tidak', tanah: 'tidak', pencacah: true, komposter: true, pirolisis: true };
   const kode = (h) => [...new Set([...(h.sebab || []), ...(h.coret || []), ...(h.tanda || [])].map((x) => x.kode))].sort((a, b) => a.slice(1) - b.slice(1));
   const ada = (h, j) => (h.layak || []).includes(j);
   const SKENARIO = [
