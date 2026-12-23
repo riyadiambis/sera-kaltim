@@ -170,7 +170,7 @@ select:focus-visible { outline: 3px solid #16210F; outline-offset: 2px; }
   .menu-bawah { left: 50%; right: auto; transform: translateX(-50%); gap: 14px; }
   .kolom { display: block; flex: none; width: 7.5rem; font-size: 0.875rem; font-weight: 600; color: #33402C; }
   .kolom-status { width: 9rem; }
-  .daftar > button > span:last-child { width: 5rem; text-align: center; }
+  .kolom ~ span:last-child { flex: none; width: 5.75rem; box-sizing: border-box; text-align: center; }
   .judul-peta { right: auto; width: 20rem; }
   .kartu-peta { left: 50%; right: auto; width: 24rem; transform: translateX(-50%); }
 }
