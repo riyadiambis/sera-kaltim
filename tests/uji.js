@@ -31,4 +31,22 @@ lapor(L.geser(1.2, 'kg', 1) === 2 && L.geser('', 'kg', 1) === 1 && L.geser(10, '
 lapor(L.namaTempat({ address: { road: 'Jalan Pahlawan', village: 'Dadi Mulya' } }) === 'Jl. Pahlawan, Dadi Mulya' && L.namaTempat(null) === '' && L.namaTempat({ address: { road: 5 } }) === '', 'Nama jalan disusun dari jawaban peta');
 lapor(L.keKg(10, 'karung', 'ranting') === 75 && L.keKg(1.5, 'ton', 'daun') === 1500 && L.keKg('', 'kg', 'daun') === 0 && L.keKg(-3, 'kg', 'daun') === 0, 'Takaran diubah ke kg dengan benar, isian kosong dan minus menjadi 0');
 lapor(L.TAMAN.every((t) => L.diSamarinda(t.titik)) && L.terdekat([-0.4968, 117.1441]).nama === 'Taman Samarendah', 'Semua titik acuan berada di Samarinda');
+const O = require('../olah.js'), dekat = (a, b) => Math.abs(a - b) < 0.05;
+lapor(dekat(O.untukCN(O.RUMPUT, O.DAUN, 30), 0.35) && dekat(O.untukAir(O.RUMPUT, O.DAUN, 60), 0.68), 'Resep rumput dan daun sama dengan contoh Cornell: 3,5 dan 6,8 kg daun untuk 10 kg rumput');
+let salah = 0, setara = 0, lolos = 0;
+for (const bahan of Object.keys(S.COCOK)) for (const butuh of Object.keys(S.BUTUH)) for (const pencacah of B) for (const komposter of B) for (const pirolisis of B) {
+  const h = S.putuskan({ ...U.aman, bahan, butuh, pencacah, komposter, pirolisis });
+  if (h.status !== 'lolos') continue;
+  lolos++; if (h.setara) setara++;
+  const t = S.tengah(bahan, butuh), v = h.layak.map((j) => S.nilai(t[j], S.RATA)).sort((a, b) => b - a), tipis = v.length > 1 && (v[0] - v[1] < 5 || h.stabil < 65);
+  if (tipis !== !!h.setara || (h.setara && (h.setara[0] !== h.pilihan || h.setara[1] === h.pilihan || !h.layak.includes(h.setara[1])))) salah++;
+}
+lapor(salah === 0 && setara > 0, `Tanda hampir setara muncul tepat pada hasil yang tipis (${setara} dari ${lolos} hasil)`);
+let rusak = 0;
+for (const j of Object.keys(S.JALUR)) for (const bahan of Object.keys(S.COCOK)) for (const kondisi of ['kering', 'basah', null]) for (const kg of [0.1, 7, 100, 5000]) {
+  const l = O.langkah(j, bahan, kondisi, kg);
+  if (l.length < 3 || l.some((x) => typeof x !== 'string' || /undefined|NaN|Infinity/.test(x)) || new Set(l).size !== l.length) rusak++;
+}
+lapor(rusak === 0, 'Langkah kerja lengkap untuk semua olahan, bahan, kondisi, dan berat');
+lapor(!!O.syarat('biochar', 'basah') && !O.syarat('biochar', 'kering') && !O.syarat('mulsa', 'basah') && O.cekSelesai('kompos', ['R4']).length === 4 && O.cekSelesai('mulsa', []).length === 2, 'Bahan basah diberi syarat kering sebelum biochar, dan bahan tepi jalan wajib lolos uji logam berat');
 process.exit(gagal ? 1 : 0);

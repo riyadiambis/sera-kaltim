@@ -23,6 +23,8 @@
   };
   const RATA = [0.25, 0.25, 0.25, 0.25];
   const SEMUA = Object.keys(JALUR);
+  // Batas "hampir setara". Di bawah batas ini, metode WPM, TOPSIS, dan min-max mulai memilih pemenang yang berbeda.
+  const BATAS_SELISIH = 5, BATAS_STABIL = 65;
   const kayuKah = (b) => b === 'ranting' || b === 'cabang';
 
   // Rubrik tetap: nilai terbaik = 5, terburuk = 1, sisanya dihitung lurus di antaranya
@@ -90,7 +92,11 @@
     const tabel = tengah(d.bahan, d.butuh);
     const pilihan = terbaik(tabel, layak, RATA);
     const peringkat = layak.map((j) => ({ jalur: j, nilai: Math.round(nilai(tabel[j], RATA)) })).sort((a, b) => b.nilai - a.nilai);
-    return { status: 'lolos', pilihan, stabil: menang(d.bahan, d.butuh, layak)[pilihan] / 10, peringkat, layak, coret, tanda };
+    const kali = menang(d.bahan, d.butuh, layak), persen = Object.fromEntries(layak.map((j) => [j, kali[j] / 10])), stabil = persen[pilihan];
+    // Selisih tipis tidak pantas disebut satu pemenang. Keputusan akhirnya diserahkan ke petugas.
+    const kedua = layak.length > 1 ? terbaik(tabel, layak.filter((j) => j !== pilihan), RATA) : null;
+    const setara = kedua && (nilai(tabel[pilihan], RATA) - nilai(tabel[kedua], RATA) < BATAS_SELISIH || stabil < BATAS_STABIL) ? [pilihan, kedua] : null;
+    return { status: 'lolos', pilihan, stabil, persen, setara, peringkat, layak, coret, tanda };
   }
 
   const api = { JALUR, KRITERIA, BUTUH, COCOK, TPA, RATA, PUTARAN, PERTANYAAN, tengah, nilai, terbaik, menang, putuskan };

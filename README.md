@@ -57,6 +57,9 @@ Lokasi dan catatan pada gambar adalah data contoh.
 - **Simpan otomatis**: isian yang belum selesai tidak hilang saat aplikasi tertutup.
 - **Penyaringan keamanan** dengan aturan tetap, sehingga setiap keputusan bisa diperiksa.
 - **Rekomendasi beserta alasannya**, termasuk pilihan yang dicoret dan langkah berikutnya.
+- **Tanda hampir setara**: kalau dua olahan nilainya terlalu dekat, aplikasi tidak memaksakan satu pemenang. Petugas yang memilih, dan pilihannya tercatat.
+- **Cara mengolah yang rinci**: takaran campuran kompos, tebal mulsa, luas yang bisa ditutup, dan syarat kering untuk biochar, dihitung dari jenis, kondisi, dan berat bahan.
+- **Cek akhir**: catatan baru bisa ditandai selesai setelah ciri hasilnya diperiksa. Bahan dari tepi jalan wajib lolos uji logam berat.
 - **Uji kestabilan** 1.000 putaran yang mengacak bobot dan skor bersamaan.
 - **Riwayat yang bisa ditelusuri** sampai jawaban, alat, dan aturan yang aktif, serta bisa diunduh sebagai CSV.
 - **Bisa dipakai tanpa internet** setelah pernah dibuka sekali.
@@ -103,6 +106,28 @@ Mutu hasil dan kebutuhan taman adalah penilaian ordinal rancangan tim. Batas ata
 
 TPA hanya pembanding. Biayanya dianggap paling baik, dan emisinya sekitar 400 kg CO2e per ton (Nordahl et al., 2020).
 
+### Kapan dua pilihan disebut hampir setara
+
+Tandanya muncul kalau selisih skor kurang dari 5 poin atau kestabilannya di bawah 65%. Batas ini berasal dari pembandingan internal: 48 kasus dihitung ulang dengan metode WPM, TOPSIS, dan min-max. Semua kasus yang pemenangnya berbeda mempunyai kestabilan paling tinggi 64%. Batasnya belum diuji dengan keputusan petugas di lapangan.
+
+### Dasar cara mengolah
+
+| Petunjuk | Dasar |
+| --- | --- |
+| 100 kg rumput segar dicampur 35 sampai 70 kg daun kering | [Cornell Composting](https://www.css.cornell.edu/cwmi/compost/calc/cn_ratio.html): 3,5 kg daun per 10 kg rumput untuk C/N 30, atau 6,8 kg untuk kadar air 60% |
+| Daun kering dicampur rumput segar yang beratnya hampir sama | Rumus Cornell yang sama, dengan sasaran C/N 40. Batas 20 sampai 40 dari [Oregon State University](https://extension.oregonstate.edu/es/node/99066/printable/print) |
+| Uji genggam, keluar satu atau dua tetes | [University of Georgia](https://fieldreport.caes.uga.edu/?p=94406): beberapa tetes pada kadar air 40 sampai 60% |
+| Tumpukan sekitar 1 x 1 x 1 meter | [Washington State University](https://www.piercecountywa.gov/DocumentCenter/View/158128/WSUExtension-BackyardComposting): sekitar 1 yard kubik |
+| 55°C atau lebih selama minimal 3 hari | [Pemerintah British Columbia](https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/agricultural-land-and-environment/waste-management/compost-management/factsheet_3_the_composting_process.pdf) |
+| Kompos matang: kehitaman, bau tanah, tidak panas | SNI 19-7030-2004 |
+| Mulsa kayu 5 sampai 10 cm, 10 cm dari batang | [University of Illinois](https://extension.illinois.edu/sites/default/files/proper_mulching_techniques_infosheet.pdf) |
+| Mulsa daun 5 sampai 8 cm, rumput 2 sampai 5 cm | [University of Maryland](https://www.extension.umd.edu/resource/mulching-trees-and-shrubs) |
+| Mulsa kayu 30 cm dari bangunan | [University of Nebraska](https://extension.unl.edu/statewide/platte/Horticulture/23%20December%2018%20Recycled%20Wood%20Chip%20Safety.pdf) |
+| Mulsa kayu di permukaan, tidak dicampur ke tanah | [Washington State University](https://pubs.extension.wsu.edu/?p=11205) |
+| Bahan biochar di bawah 25% kadar air | [The Biochar Journal](https://www.biochar-journal.org/tbj/media/doc/Emission%20White%20Paper.pdf) |
+
+Sebagian besar panduan ini disusun untuk daerah beriklim sedang. Takarannya adalah titik awal, bukan resep yang sudah diuji di Samarinda. Luas mulsa kayu memakai berat jenis serpihan 311 kg/m3 dari [tabel bahan Cornell](https://compost.css.cornell.edu/feas.study.tab6.html).
+
 ### Perkiraan berat dari takaran
 
 | Bahan lepas | Berat jenis (kg/m3) | Dasar |
@@ -120,6 +145,7 @@ Isi karung 0,1 m3 dan bak pikap 1,5 m3 adalah asumsi tim. Angkanya perlu dicek d
 
 - 10 skenario keputusan sesuai dengan hasil yang diharapkan.
 - 46.656 kombinasi masukan diperiksa, tanpa pelanggaran aturan.
+- Resep campuran dicocokkan dengan contoh hitungan Cornell, dan langkah kerja diperiksa untuk semua olahan, bahan, dan kondisi.
 - Pengujian ini memeriksa aturan aplikasi, bukan mutu produk atau kinerja di lapangan.
 
 ![Halaman uji yang menunjukkan 10 dari 10 skenario sesuai](docs/8-halaman-uji.png)
@@ -133,6 +159,7 @@ HTML, CSS, dan JavaScript tanpa framework dan tanpa proses build. Data disimpan 
 | `aturan.js` | Aturan, rentang literatur, dan uji 1.000 putaran |
 | `app.js`, `tampilan.js` | Alur layar dan mesin tampilan |
 | `index.html`, `gaya.css` | Tampilan |
+| `olah.js` | Resep campuran, langkah kerja, dan cek akhir |
 | `lapangan.js`, `peta.js` | Titik acuan, takaran, dan peta |
 | `paspor.js` | Isi dan pembacaan kode QR |
 | `sw.js` | Mode tanpa internet |
@@ -155,6 +182,7 @@ node tests/uji.js             # jalankan pengujian
 - Nama petugas boleh dikosongkan. Kalau diisi, nama itu tersimpan di perangkat dan ikut di berkas CSV, tetapi tidak dimasukkan ke kode QR.
 - Lokasi HP hanya dibaca saat tombol Lokasi saya ditekan. Koordinat ikut tersimpan di dalam kode QR, jadi siapa pun yang memindainya bisa melihat asal bahan.
 - Isi kode QR tidak ditandatangani. Paspor memudahkan penelusuran, tetapi belum membuktikan keaslian catatan.
+- Berat bahan memengaruhi takaran dan langkah kerja, tetapi belum memengaruhi pilihan olahannya. Kapasitas alat dan jumlah tenaga belum dihitung.
 - Hasilnya berarti lolos penyaringan awal, bukan jaminan bahwa bahan aman.
 
 ## Pengembang
