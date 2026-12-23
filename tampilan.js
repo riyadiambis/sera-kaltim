@@ -41,6 +41,7 @@
       const punya = (x) => JENIS.filter((j) => x._aksi && x._aksi[j]).join();
       if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName || punya(o) !== punya(n)) { lama.replaceChild(n, o); pasang(n); return; }
       if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+      if (o.hasAttribute('data-peta')) return; // isinya diurus peta.js
       for (const t of [...o.attributes]) if (!n.hasAttribute(t.name)) o.removeAttribute(t.name);
       for (const t of [...n.attributes]) if (o.getAttribute(t.name) !== t.value) o.setAttribute(t.name, t.value);
       if (o.localName === 'input') {

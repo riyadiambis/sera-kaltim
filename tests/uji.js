@@ -26,4 +26,7 @@ lapor(langgar === 0, `${n} kombinasi masukan diperiksa, ${langgar} melanggar atu
 lapor(S.PUTARAN.length === 1000 && S.PUTARAN.every((p) => Math.abs(p.bobot.reduce((a, b) => a + b) - 1) < 1e-9), '1.000 putaran, bobot masing-masing berjumlah 100%');
 lapor(S.putuskan({ ...U.aman, sakit: null }).status === 'belum', 'Pertanyaan kosong tidak menghasilkan rekomendasi');
 lapor(S.putuskan({ ...U.aman, butuh: null }).status === 'belum', 'Kebutuhan taman yang kosong tidak menghasilkan rekomendasi');
+const L = require('../lapangan.js');
+lapor(L.keKg(10, 'karung', 'ranting') === 75 && L.keKg(1.5, 'ton', 'daun') === 1500 && L.keKg('', 'kg', 'daun') === 0 && L.keKg(-3, 'kg', 'daun') === 0, 'Takaran diubah ke kg dengan benar, isian kosong dan minus menjadi 0');
+lapor(L.TAMAN.every((t) => L.diSamarinda(t.titik)) && L.terdekat([-0.4968, 117.1441]).nama === 'Taman Samarendah', 'Semua titik acuan berada di Samarinda');
 process.exit(gagal ? 1 : 0);

@@ -11,12 +11,15 @@
 <meta property="og:url" content="https://riyadiambis.github.io/sera-kaltim/">
 <meta property="og:image" content="https://riyadiambis.github.io/sera-kaltim/docs/sampul.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#EFF4E3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%231F5A17'/%3E%3Cpath d='M24 74C20 40 44 22 78 24C80 56 58 80 24 74Z' fill='%238CC653'/%3E%3C/svg%3E">
 <link rel="preload" href="font/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<link rel="stylesheet" href="pustaka/leaflet.css">
 <link rel="stylesheet" href="gaya.css">
 </head>
 <body>
@@ -25,7 +28,7 @@
 <p class="judul">Daun dan ranting taman, olah jadi apa?</p>
 <p>Cek keamanan bahannya dulu, lalu bandingkan kompos, mulsa, dan <i>biochar</i> untuk residu taman di Samarinda.</p>
 <div class="qr"><img src="qr.png" alt="Kode QR menuju aplikasi SERA-KALTIM" width="124" height="124"><div><b>Coba di HP kamu</b><br>Pindai kode ini, langsung terbuka tanpa instal aplikasi.</div></div>
-<p class="kecil">Purwarupa untuk Nusantara Writing Festival 7. Skor berasal dari literatur, riwayat masih data contoh. <a href="uji.html">Lihat hasil uji aturan</a></p>
+<p class="kecil">Purwarupa untuk Nusantara Writing Festival 7. Skor berasal dari literatur, tiga catatan awal adalah data contoh. <a href="uji.html">Lihat hasil uji aturan</a></p>
 </aside>
 <main class="hp"><div id="app"></div></main>
 <noscript>Aplikasi ini membutuhkan JavaScript.</noscript>
@@ -40,23 +43,32 @@
 <symbol id="g-kompos" viewBox="0 0 96 72"><path d="M6 66C14 44 32 34 48 34S82 44 90 66Z" fill="#6E4525"></path><path d="M20 66C26 54 38 48 50 48S70 54 76 66Z" fill="#8A5A33"></path><path d="M48 36V18" stroke="#DCEBCB" stroke-width="4" stroke-linecap="round"></path><path d="M48 22C46 8 34 4 24 6C26 18 36 25 48 22Z" fill="#8CC653"></path><path d="M48 18C50 6 62 0 72 4C70 15 60 21 48 18Z" fill="#B5DB7F"></path></symbol>
 <symbol id="g-mulsa" viewBox="0 0 96 72"><rect x="4" y="54" width="88" height="14" rx="7" fill="#6E4525"></rect><g fill="#C48A4C"><rect x="8" y="40" width="26" height="10" rx="3" transform="rotate(-14 21 45)"></rect><rect x="58" y="42" width="28" height="10" rx="3" transform="rotate(10 72 47)"></rect></g><g fill="#EBCB9B"><rect x="32" y="42" width="28" height="10" rx="3" transform="rotate(6 46 47)"></rect><rect x="20" y="26" width="24" height="9" rx="3" transform="rotate(20 32 30)"></rect></g><rect x="50" y="26" width="26" height="9" rx="3" transform="rotate(-18 63 30)" fill="#A8733F"></rect><path d="M46 26C44 14 50 6 60 4C62 14 57 23 46 26Z" fill="#8CC653"></path></symbol>
 <symbol id="g-biochar" viewBox="0 0 96 72"><path d="M8 62L16 40L36 36L46 52L40 66H14Z" fill="#2B302A"></path><path d="M38 66L46 44L68 38L86 50L88 64L80 68H44Z" fill="#3D443B"></path><path d="M30 36L38 16L58 12L68 28L62 40L44 44Z" fill="#1C201B"></path><path d="M38 16L58 12L52 26ZM46 44L68 38L60 52ZM16 40L36 36L28 48Z" fill="#6B7567"></path></symbol>
+<symbol id="g-pesut" viewBox="0 0 200 150"><path d="M22 92C16 50 52 18 100 20C146 22 176 50 184 84C186 92 180 95 173 91C168 104 150 116 122 119C76 124 30 122 22 92Z" fill="#7FA3B5"></path><path d="M24 98C34 118 80 122 122 119C150 116 168 104 173 91C140 102 70 108 24 98Z" fill="#CFE0E6"></path><path d="M104 21C108 8 120 2 131 5C128 13 128 20 132 27Z" fill="#6A8FA2"></path><path d="M84 100C80 122 92 136 108 138C112 124 108 110 102 100Z" fill="#6A8FA2"></path><path d="M173 91C180 78 192 72 199 76C195 84 193 90 197 101C188 105 178 101 173 91Z" fill="#6A8FA2"></path><circle cx="54" cy="66" r="6" fill="#16210F"></circle><circle cx="56" cy="64" r="2" fill="#FFFFFF"></circle><path d="M28 86C38 94 50 95 60 89" fill="none" stroke="#3F5F70" stroke-width="3.5" stroke-linecap="round"></path><ellipse cx="68" cy="82" rx="8" ry="5" fill="#F2B8A0" opacity=".8"></ellipse></symbol>
 <symbol id="s-cookie" viewBox="0 0 100 100"><path d="M50.0 1.0L52.5 1.4L55.0 2.4L57.3 3.8L59.5 5.5L61.5 7.1L63.5 8.4L65.6 9.3L67.9 9.7L70.5 9.8L73.2 9.9L75.9 10.1L78.5 10.8L80.8 11.9L82.7 13.7L84.1 15.9L85.0 18.5L85.7 21.1L86.2 23.7L86.8 26.1L87.8 28.2L89.1 30.1L90.9 31.8L92.8 33.6L94.8 35.4L96.6 37.5L97.8 39.8L98.4 42.3L98.2 44.9L97.5 47.5L96.3 50.0L95.0 52.4L93.9 54.6L93.1 56.8L92.8 59.1L92.9 61.5L93.2 64.1L93.6 66.7L93.7 69.5L93.4 72.1L92.4 74.5L90.8 76.5L88.7 78.1L86.3 79.4L83.8 80.4L81.4 81.4L79.3 82.5L77.5 83.9L75.9 85.7L74.6 87.8L73.2 90.1L71.6 92.3L69.7 94.3L67.5 95.7L65.1 96.5L62.5 96.6L59.8 96.1L57.2 95.3L54.7 94.5L52.3 93.8L50.0 93.6L47.7 93.8L45.3 94.5L42.8 95.3L40.2 96.1L37.5 96.6L34.9 96.5L32.5 95.7L30.3 94.3L28.4 92.3L26.8 90.1L25.4 87.8L24.1 85.7L22.5 83.9L20.7 82.5L18.6 81.4L16.2 80.4L13.7 79.4L11.3 78.1L9.2 76.5L7.6 74.5L6.6 72.1L6.3 69.5L6.4 66.7L6.8 64.1L7.1 61.5L7.2 59.1L6.9 56.8L6.1 54.6L5.0 52.4L3.7 50.0L2.5 47.5L1.8 44.9L1.6 42.3L2.2 39.8L3.4 37.5L5.2 35.4L7.2 33.6L9.1 31.8L10.9 30.1L12.2 28.2L13.2 26.1L13.8 23.7L14.3 21.1L15.0 18.5L15.9 15.9L17.3 13.7L19.2 11.9L21.5 10.8L24.1 10.1L26.8 9.9L29.5 9.8L32.1 9.7L34.4 9.3L36.5 8.4L38.5 7.1L40.5 5.5L42.7 3.8L45.0 2.4L47.5 1.4Z"></path></symbol>
 <symbol id="s-burst" viewBox="0 0 100 100"><path d="M50.0 1.0L52.5 2.0L54.8 4.6L56.7 7.9L58.3 10.7L60.1 12.1L62.4 11.8L65.3 10.2L68.6 8.3L71.8 7.2L74.5 7.6L76.2 9.7L76.8 13.1L76.8 16.9L76.9 20.2L77.7 22.3L79.8 23.1L83.1 23.2L86.9 23.2L90.3 23.8L92.4 25.5L92.8 28.2L91.7 31.4L89.8 34.7L88.2 37.6L87.9 39.9L89.3 41.7L92.1 43.3L95.4 45.2L98.0 47.5L99.0 50.0L98.0 52.5L95.4 54.8L92.1 56.7L89.3 58.3L87.9 60.1L88.2 62.4L89.8 65.3L91.7 68.6L92.8 71.8L92.4 74.5L90.3 76.2L86.9 76.8L83.1 76.8L79.8 76.9L77.7 77.7L76.9 79.8L76.8 83.1L76.8 86.9L76.2 90.3L74.5 92.4L71.8 92.8L68.6 91.7L65.3 89.8L62.4 88.2L60.1 87.9L58.3 89.3L56.7 92.1L54.8 95.4L52.5 98.0L50.0 99.0L47.5 98.0L45.2 95.4L43.3 92.1L41.7 89.3L39.9 87.9L37.6 88.2L34.7 89.8L31.4 91.7L28.2 92.8L25.5 92.4L23.8 90.3L23.2 86.9L23.2 83.1L23.1 79.8L22.3 77.7L20.2 76.9L16.9 76.8L13.1 76.8L9.7 76.2L7.6 74.5L7.2 71.8L8.3 68.6L10.2 65.3L11.8 62.4L12.1 60.1L10.7 58.3L7.9 56.7L4.6 54.8L2.0 52.5L1.0 50.0L2.0 47.5L4.6 45.2L7.9 43.3L10.7 41.7L12.1 39.9L11.8 37.6L10.2 34.7L8.3 31.4L7.2 28.2L7.6 25.5L9.7 23.8L13.1 23.2L16.9 23.2L20.2 23.1L22.3 22.3L23.1 20.2L23.2 16.9L23.2 13.1L23.8 9.7L25.5 7.6L28.2 7.2L31.4 8.3L34.7 10.2L37.6 11.8L39.9 12.1L41.7 10.7L43.3 7.9L45.2 4.6L47.5 2.0Z"></path></symbol>
 </svg>
 
+<sc-if value="{{ isKenalan }}">
+<div class="kenalan" role="dialog" aria-label="Perkenalan">
+<div class="kenalan-atas"><div role="img" aria-label="{{ kenalKe }}" style="display: flex; gap: 5px"><sc-for list="{{ kenalTitik }}" as="k"><span style="width: {{ k.lebar }}; height: 10px; border-radius: 5px; background: {{ k.warna }}"></span></sc-for></div><button onclick="{{ tutupKenalan }}" class="taut-terang">Lewati</button></div>
+<div class="kenalan-merek"><b>SERA-KALTIM</b><span>Teman petugas taman Samarinda</span></div>
+<div class="kenalan-gambar"><svg width="250" height="188" aria-hidden="true"><use href="#g-pesut"></use></svg></div>
+<svg class="sungai" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C40 6 80 6 120 26S200 46 240 26S320 6 390 26V60H0Z" fill="#2F6F86"></path><path d="M0 40C50 24 90 24 140 40S240 56 290 40S360 28 390 38V60H0Z" fill="#245A6E"></path></svg>
+<div class="kenalan-isi"><h1>{{kenal.judul}}</h1><p>{{kenal.isi}}</p><button onclick="{{ kenalLanjut }}" class="utama kuning">{{kenalTombol}}</button></div>
+</div>
+</sc-if>
+
 <sc-if value="{{ isBeranda }}">
 <div tabindex="0" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 22px 20px 104px; display: flex; flex-direction: column; gap: 18px">
-<header>
-<div style="font-size: 15px; color: #465240">Halo, petugas taman</div>
-<h1 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em">Cek residu hari ini</h1>
-</header>
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div><div style="font-size: 15px; color: #465240">Halo, petugas taman</div><h1 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em">Cek residu hari ini</h1></div><button onclick="{{ keBantuan }}" class="bulat" aria-label="Petunjuk pakai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a4 4 0 1 1 5.5 3.7c-1 .5-1.5 1.200-1.500 2.300M12 19.500v.1"></path></svg></button></header>
+<sc-if value="{{ adaIsian }}"><section class="isian"><div><b>Ada isian belum selesai</b><div>{{isianTeks}}</div></div><div class="dua"><button onclick="{{ lanjutkan }}" class="kecil hijau">Lanjutkan</button><button onclick="{{ buangIsian }}" class="kecil">Buang</button></div></section></sc-if>
 <sc-if value="{{ gagalSimpan }}"><div role="alert" style="background: #FDE3D2; color: #8F3407; border-radius: 20px; padding: 12px 16px; font-size: 15px; font-weight: 700">Catatan belum tersimpan di HP ini. Unduh dulu sebelum halaman ditutup.</div></sc-if>
 
 <section style="border-radius: 34px 34px 34px 10px; background: #1F5A17; color: #FFFFFF; padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; color: #D5EBC2">Sudah dicek</span><span style="font-size: 13px; font-weight: 700; color: #4A3300; background: #F6CB62; border-radius: 99px; padding: 4px 11px">Data simulasi</span></div>
 <div style="font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -0.05em">{{total}}<span style="font-size: 26px; letter-spacing: -0.02em"> kg</span></div>
 <svg width="306" height="20" viewBox="0 0 306 20" style="display: block; max-width: 100%" aria-hidden="true"><path d="M{{gelTrack}} 10H303" stroke="#4C8740" stroke-width="6" stroke-linecap="round"></path><path d="{{gel}}" fill="none" stroke="#F6CB62" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<div style="font-size: 15px"><b>{{persenTeks}}</b> atau {{diolah}} kg dapat jalur olah</div>
+<div style="font-size: 15px"><b>{{persenTeks}}</b> atau {{diolah}} kg bisa diolah</div>
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 10px">
@@ -98,15 +110,16 @@
 <span style="font-size: 19px; font-weight: 800; letter-spacing: -0.01em">{{m.nama}}</span></button>
 </sc-for>
 </div>
-<label style="background: #FFFFFF; border-radius: 28px; padding: 12px 20px 12px; display: flex; flex-direction: column; gap: 2px; cursor: text"><span style="font-weight: 700; font-size: 15px; color: #465240">Diambil dari mana?</span><input type="text" value="{{ lokasi }}" oninput="{{ ketikLokasi }}" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Nama taman atau jalan" style="border: 0; padding: 4px 0; min-height: 32px; background: transparent; font: inherit; font-size: 18px; font-weight: 700; color: #16210F; width: 100%"></label>
-<div style="background: #FFFFFF; border-radius: 28px; padding: 14px 14px 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<div style="font-weight: 700; font-size: 17px; white-space: nowrap">Beratnya</div>
+<section class="kartu-lokasi"><label style=" display: flex; flex-direction: column; gap: 2px; cursor: text"><span style="font-weight: 700; font-size: 15px; color: #465240">Diambil dari mana?</span><input type="text" value="{{ lokasi }}" oninput="{{ ketikLokasi }}" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Nama taman atau jalan" style="border: 0; padding: 4px 0; min-height: 32px; background: transparent; font: inherit; font-size: 18px; font-weight: 700; color: #16210F; width: 100%"></label><button onclick="{{ keLokasi }}" class="tandai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.500-4.700-7-8-7-11a7 7 0 0 1 14 0c0 3-2.500 6.300-7 11z"></path><circle cx="12" cy="10" r="2.500"></circle></svg><span>{{tombolTitik}}</span><sc-if value="{{ adaTitik }}"><small>{{titikTeks}}</small></sc-if></button></section>
+<div style="background: #FFFFFF; border-radius: 28px; padding: 14px 14px 14px; display: flex; flex-direction: column; gap: 10px"><div style="padding-left: 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="font-weight: 700; font-size: 17px; white-space: nowrap">Berat</div>
 <div style="display: flex; align-items: center; gap: 6px">
-<button onclick="{{ kurang }}" aria-label="Kurangi 25 kg" style="width: 52px; height: 52px; border: 0; border-radius: 26px 10px 10px 26px; background: #DDE8CC; color: #1F5A17; font: inherit; font-size: 26px; font-weight: 700; cursor: pointer">−</button>
-<label style="display: flex; align-items: baseline; justify-content: center; gap: 3px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; cursor: text"><input type="number" inputmode="numeric" min="1" max="5000" step="1" value="{{ berat }}" oninput="{{ ketikBerat }}" aria-label="Berat dalam kilogram" style="width: 62px; min-height: 48px; box-sizing: border-box; border: 0; padding: 0; background: transparent; font: inherit; letter-spacing: inherit; color: #16210F; text-align: right"> kg</label>
-<button onclick="{{ tambah }}" aria-label="Tambah 25 kg" style="width: 52px; height: 52px; border: 0; border-radius: 10px 26px 26px 10px; background: #DDE8CC; color: #1F5A17; font: inherit; font-size: 26px; font-weight: 700; cursor: pointer">+</button>
+<button onclick="{{ kurang }}" aria-label="{{ teksKurang }}" style="width: 52px; height: 52px; border: 0; border-radius: 26px 10px 10px 26px; background: #DDE8CC; color: #1F5A17; font: inherit; font-size: 26px; font-weight: 700; cursor: pointer">−</button>
+<label style="display: flex; align-items: baseline; justify-content: center; gap: 3px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; cursor: text"><input type="number" inputmode="decimal" min="0" max="5000" step="any" value="{{ berat }}" oninput="{{ ketikBerat }}" aria-label="{{ labelBerat }}" style="width: 58px; min-height: 48px; box-sizing: border-box; border: 0; padding: 0; background: transparent; font: inherit; letter-spacing: inherit; color: #16210F; text-align: right"> <span style="font-size: 17px">{{satuanTeks}}</span></label>
+<button onclick="{{ tambah }}" aria-label="{{ teksTambah }}" style="width: 52px; height: 52px; border: 0; border-radius: 10px 26px 26px 10px; background: #DDE8CC; color: #1F5A17; font: inherit; font-size: 26px; font-weight: 700; cursor: pointer">+</button>
 </div>
 </div>
+<div role="group" aria-label="Satuan berat" class="empat"><sc-for list="{{ satuanList }}" as="s"><button onclick="{{ s.pilih }}" aria-pressed="{{ s.aktif }}" style="border-radius: {{ s.bentuk }}; background: {{ s.latar }}; color: {{ s.warna }}; transition: {{ pegas }}">{{s.nama}}</button></sc-for></div><sc-if value="{{ adaKira }}"><div style="font-size: 14px; color: #465240; padding-left: 6px">{{kiraTeks}}</div></sc-if></div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px">
 <sc-for list="{{ kondisiList }}" as="k">
 <button onclick="{{ k.pilih }}" aria-pressed="{{ k.aktif }}" style="min-height: 60px; border: 0; border-radius: {{ k.bentuk }}; background: {{ k.latar }}; color: {{ k.warna }}; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: {{ pegas }}">{{k.nama}}</button>
@@ -150,7 +163,7 @@
 <header style="flex: none; padding: 16px 20px 12px; display: flex; align-items: center; gap: 12px">
 <button onclick="{{ kembali }}" aria-label="Kembali" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #DDE8CC; display: grid; place-items: center; cursor: pointer; color: #16210F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
 <div style="flex: 1; font-size: 17px; font-weight: 700">Hasil {{ringkas}}</div>
-<sc-if value="{{ lolos }}"><span style="font-size: 13px; font-weight: 700; color: #4A3300; background: #F6CB62; border-radius: 99px; padding: 5px 12px">Skor literatur</span></sc-if>
+<sc-if value="{{ lolos }}"><span style="font-size: 13px; font-weight: 700; color: #4A3300; background: #F6CB62; border-radius: 99px; padding: 5px 12px">Skor dari riset</span></sc-if>
 </header>
 <div tabindex="0" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 20px 16px; display: flex; flex-direction: column; gap: 10px">
 
@@ -169,7 +182,7 @@
 <sc-for list="{{ skor }}" as="s">
 <div style="display: grid; grid-template-columns: 74px minmax(0, 1fr) 30px; align-items: center; gap: 10px; font-size: 15px"><span style="font-weight: 700">{{s.nama}}</span><div style="height: {{ s.tebal }}; border-radius: 99px; width: {{ s.lebar }}; background: {{ s.warna }}; transition: {{ halus }}"></div><span style="font-weight: 800; text-align: right">{{s.nilai}}</span></div>
 </sc-for>
-<div style="font-size: 13px; color: #465240">TPA hanya pembanding, bukan jalur di aplikasi ini.</div>
+<div style="font-size: 13px; color: #465240">TPA hanya pembanding, bukan saran aplikasi.</div>
 </section>
 
 <sc-if value="{{ adaTanda }}">
@@ -178,7 +191,7 @@
 
 <sc-if value="{{ adaCoret }}">
 <section style="background: #FDE3D2; border-radius: 10px 28px 28px 28px; padding: 12px 18px; display: flex; flex-direction: column; gap: 2px">
-<h2 style="margin: 0; font-size: 15px; font-weight: 800; color: #8F3407">Dicoret</h2>
+<h2 style="margin: 0; font-size: 15px; font-weight: 800; color: #8F3407">Tidak bisa dipilih</h2>
 <sc-for list="{{ coret }}" as="c"><div style="font-size: 15px"><b>{{c.nama}}</b>, {{c.sebab}} ({{c.kode}})</div></sc-for>
 </section>
 </sc-if>
@@ -200,27 +213,35 @@
 <h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 800">Yang dilakukan sekarang</h2>
 <ol style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55"><sc-for list="{{ tahanLangkah }}" as="l"><li>{{l}}</li></sc-for></ol>
 </section>
-<section style="background: #FDE3D2; border-radius: 10px 28px 28px 28px; padding: 14px 20px; font-size: 15px; line-height: 1.5"><b style="color: #8F3407">Skor tidak dihitung.</b> Jalur yang murah pun tidak bisa meloloskan bahan yang belum memenuhi syarat.</section>
+<section style="background: #FDE3D2; border-radius: 10px 28px 28px 28px; padding: 14px 20px; font-size: 15px; line-height: 1.5"><b style="color: #8F3407">Skor tidak dihitung.</b> Olahan semurah apa pun tidak bisa meloloskan bahan yang berisiko.</section>
 </sc-if>
 </div>
-<div style="flex: none; padding: 12px 20px 22px"><button onclick="{{ simpan }}" style="width: 100%; min-height: 64px; border: 0; border-radius: 32px; background: #2A7420; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer">Simpan ke riwayat</button></div>
+<div style="flex: none; padding: 12px 20px 22px"><button onclick="{{ simpan }}" style="width: 100%; min-height: 64px; border: 0; border-radius: 32px; background: #2A7420; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer">Simpan dan buat paspor</button></div>
 </sc-if>
 
 <sc-if value="{{ isStat }}">
 <div tabindex="0" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 22px 20px 104px; display: flex; flex-direction: column; gap: 12px">
 <header>
-<h1 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em">Kalau prioritas berubah?</h1>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em">Statistik</h1>
 </header>
+<section style="background: #FFFFFF; border-radius: 38px 38px 38px 10px; padding: 18px 20px; display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 18px">
+<div style="position: relative; width: 132px; height: 132px; display: grid; place-items: center"><svg width="132" height="132" viewBox="0 0 100 100" style="position: absolute; transform: rotate(-90deg)" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#EFF4E3" stroke-width="15"></circle><sc-for list="{{ donat }}" as="d"><circle cx="50" cy="50" r="40" fill="none" stroke="{{ d.warna }}" stroke-width="15" stroke-dasharray="{{ d.garis }}" stroke-dashoffset="{{ d.geser }}"></circle></sc-for></svg><div style="text-align: center; line-height: 1.1"><div style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em">{{total}}</div><div style="font-size: 13px; color: #465240">kg tercatat</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 800">Residu jadi apa saja</h2><sc-for list="{{ donat }}" as="d"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span style="width: 12px; height: 12px; border-radius: 4px; flex: none; background: {{ d.warna }}"></span><span style="flex: 1">{{d.label}}</span><b>{{d.teks}}</b></div></sc-for></div>
+</section>
+<h2 style="margin: 10px 0 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Kalau prioritas berubah?</h2>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
 <sc-for list="{{ bahanList }}" as="m"><button onclick="{{ m.pilih }}" aria-pressed="{{ m.aktif }}" style="min-height: 50px; border: 0; border-radius: {{ m.tabBentuk }}; background: {{ m.tabLatar }}; color: {{ m.tabWarna }}; font: inherit; font-size: 15px; font-weight: 700; padding: 0; cursor: pointer; transition: {{ pegas }}">{{m.nama}}</button></sc-for>
 </div>
 <div style="display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.1fr) minmax(0, 1.25fr); gap: 4px"><sc-for list="{{ statButuhList }}" as="p"><button onclick="{{ p.pilih }}" aria-pressed="{{ p.aktif }}" style="min-height: 50px; padding: 0 2px; border: 0; border-radius: {{ p.bentuk }}; background: {{ p.latar }}; color: {{ p.warna }}; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: {{ pegas }}">{{p.nama}}</button></sc-for></div>
 <section style="background: #1F5A17; color: #FFFFFF; border-radius: 38px 38px 38px 10px; padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start"><div style="font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -0.05em">{{stTop.teks}}</div><span style="font-size: 13px; font-weight: 700; color: #4A3300; background: #F6CB62; border-radius: 99px; padding: 4px 11px">Data simulasi</span></div>
-<div style="font-size: 16px; line-height: 1.4">dari 1.000 uji dimenangkan <b>{{stTop.nama}}</b>.</div>
+<div style="font-size: 16px; line-height: 1.4">dari 1.000 simulasi dimenangkan <b>{{stTop.nama}}</b>.</div>
 <div style="display: flex; gap: 4px; height: 44px"><sc-for list="{{ stBar }}" as="b"><div style="flex: {{ b.persen }} 1 0; min-width: 8px; border-radius: {{ b.sudut }}; background: {{ b.warna }}; transition: {{ halus }}"></div></sc-for></div>
 <div style="display: flex; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 700; white-space: nowrap"><sc-for list="{{ stBar }}" as="b"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: {{ b.warna }}"></span>{{b.label}}</span></sc-for></div>
 </section>
+<section style="background: #FFFFFF; border-radius: 28px; padding: 16px 18px 12px"><h2 style="margin: 0; font-size: 16px; font-weight: 800">Kekuatan tiap olahan</h2>
+<svg viewBox="-60 -12 320 196" style="display: block; width: 100%" role="img" aria-label="Grafik jaring skor kompos, mulsa, dan biochar pada empat pertimbangan"><g fill="none" stroke="#C9D3BC" stroke-width="1.200"><sc-for list="{{ radarGaris }}" as="g"><polygon points="{{ g.titik }}"></polygon></sc-for><path d="M100 14V154M30 84H170"></path></g><sc-for list="{{ radar }}" as="g"><polygon points="{{ g.titik }}" fill="{{ g.warna }}" fill-opacity="0.16" stroke="{{ g.warna }}" stroke-width="3" stroke-linejoin="round"></polygon></sc-for><g font-size="12" font-weight="700" fill="#16210F" text-anchor="middle"><text x="100" y="4">Biaya murah</text><text x="100" y="172">Mutu hasil</text><text x="180" y="88" text-anchor="start">Lingkungan</text><text x="20" y="82" text-anchor="end">Kebutuhan</text><text x="20" y="96" text-anchor="end">taman</text></g></svg>
+<div style="display: flex; justify-content: center; gap: 16px; font-size: 13px; font-weight: 700"><sc-for list="{{ radar }}" as="g"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: {{ g.warna }}"></span>{{g.nama}}</span></sc-for></div></section>
 <section style="display: flex; flex-direction: column; gap: 3px">
 <h2 style="margin: 4px 0 7px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em">Pemenang kalau diutamakan...</h2>
 <sc-for list="{{ stSken }}" as="k"><div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 8px 0 18px; background: #FFFFFF; border-radius: {{ k.sudut }}; font-size: 16px; font-weight: 600"><span>{{k.nama}}</span><span style="display: flex; align-items: center; gap: 6px; font-weight: 800; padding-right: 10px"><svg width="40" height="30" aria-hidden="true"><use href="{{ k.icon }}"></use></svg>{{k.juara}}</span></div></sc-for>
@@ -240,21 +261,50 @@
 </sc-if>
 
 <sc-if value="{{ isRinci }}">
-<header style="flex: none; padding: 16px 20px 12px; display: flex; align-items: center; gap: 12px"><button onclick="{{ kembali }}" aria-label="Kembali" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #DDE8CC; display: grid; place-items: center; cursor: pointer; color: #16210F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button><h1 style="flex: 1; margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em">{{rinci.id}}</h1></header><div tabindex="0" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 12px"><section style="border-radius: 34px 34px 34px 10px; background: {{ rinci.latar }}; color: #FFFFFF; padding: 18px 22px"><div style="font-size: 15px">{{rinci.judul}}</div><div style="font-size: 36px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">{{rinci.hasil}}</div><div style="font-size: 15px; margin-top: 4px">{{rinci.ket}}</div></section><sc-for list="{{ rinci.kelompok }}" as="q"><section style="background: #FFFFFF; border-radius: 26px; padding: 14px 18px"><h2 style="margin: 0 0 6px; font-size: 16px; font-weight: 800">{{q.nama}}</h2><dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px 12px; font-size: 15px; line-height: 1.35"><sc-for list="{{ q.isi }}" as="d"><dt style="color: #465240">{{d.k}}</dt><dd style="margin: 0; font-weight: 700; overflow-wrap: anywhere">{{d.v}}</dd></sc-for></dl></section></sc-for></div>
+<header style="flex: none; padding: 16px 20px 12px; display: flex; align-items: center; gap: 12px"><button onclick="{{ kembali }}" aria-label="Kembali" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #DDE8CC; display: grid; place-items: center; cursor: pointer; color: #16210F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button><h1 style="flex: 1; margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em">{{rinci.id}}</h1></header><div tabindex="0" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 12px"><section style="border-radius: 34px 34px 34px 10px; background: {{ rinci.latar }}; color: #FFFFFF; padding: 18px 22px"><div style="font-size: 15px">{{rinci.judul}}</div><div style="font-size: 36px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">{{rinci.hasil}}</div><div style="font-size: 15px; margin-top: 4px">{{rinci.ket}}</div></section><sc-if value="{{ dariLuar }}"><div class="catatan-kuning">Dibuka dari kode QR. Catatan ini tidak tersimpan di HP kamu.</div></sc-if><sc-if value="{{ gagalSimpan }}"><div role="alert" class="catatan-kuning">Catatan belum tersimpan di HP ini. Bagikan paspornya sebelum halaman ditutup.</div></sc-if>
+<sc-if value="{{ adaQR }}"><section class="paspor"><div class="paspor-kepala"><b>Paspor residu</b><span>{{rinci.id}}</span></div><div class="paspor-isi"><svg viewBox="{{ qr.kotak }}" shape-rendering="crispEdges" role="img" aria-label="Kode QR paspor {{ rinci.id }}"><rect width="100%" height="100%" fill="#FFFFFF"></rect><path d="{{ qr.d }}" fill="#16210F"></path></svg><div><div class="paspor-hasil">{{rinci.hasil}}</div><div>{{labelBahan}}</div><div>{{labelLokasi}}</div></div></div><p>Tempel di tumpukan. Siapa pun bisa memindainya untuk melihat asal dan alasan keputusannya.</p></section>
+<div class="dua jangan-cetak"><button onclick="{{ bagikan }}" class="sedang hijau">Bagikan</button><button onclick="{{ cetak }}" class="sedang">Cetak label</button></div><sc-if value="{{ bagiTeks }}"><div role="status" style="font-size: 14px; font-weight: 700; color: #1F5A17">{{bagiTeks}}</div></sc-if></sc-if>
+<sc-if value="{{ rinci.adaTitik }}"><section class="mini"><div data-peta="mini" class="peta"></div><a href="{{ rinci.tautPeta }}" target="_blank" rel="noopener noreferrer">Buka rute di Google Maps</a></section></sc-if>
+<sc-for list="{{ rinci.kelompok }}" as="q"><section style="background: #FFFFFF; border-radius: 26px; padding: 14px 18px"><h2 style="margin: 0 0 6px; font-size: 16px; font-weight: 800">{{q.nama}}</h2><dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px 12px; font-size: 15px; line-height: 1.35"><sc-for list="{{ q.isi }}" as="d"><dt style="color: #465240">{{d.k}}</dt><dd style="margin: 0; font-weight: 700; overflow-wrap: anywhere">{{d.v}}</dd></sc-for></dl></section></sc-for></div>
+</sc-if>
+
+<sc-if value="{{ isLokasi }}">
+<div class="penuh"><div data-peta="pilih" class="peta" aria-label="Peta untuk memilih titik"></div><svg class="bidik" width="48" height="60" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 58C10 42 3 33 3 23a21 21 0 0 1 42 0c0 10-7 19-21 35z" fill="#1F5A17" stroke="#FFFFFF" stroke-width="3"></path><circle cx="24" cy="23" r="8" fill="#F6CB62"></circle></svg>
+<div class="atas-peta"><header class="kepala"><button onclick="{{ kembali }}" aria-label="Kembali" class="bulat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button><h1>Dari mana asalnya?</h1></header></div>
+<button onclick="{{ lokasiSaya }}" class="gps"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>Lokasi saya</button>
+<div class="lembar"><div class="geser" role="group" aria-label="Taman terdekat"><sc-for list="{{ tamanList }}" as="t"><button onclick="{{ t.pilih }}">{{t.nama}}</button></sc-for></div><div aria-live="polite"><div style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em">{{bidikDekat}}</div><div style="font-size: 14px; color: #465240">{{bidikTeks}}</div><sc-if value="{{ pesanGps }}"><div style="font-size: 14px; font-weight: 700; color: #5B3E00">{{pesanGps}}</div></sc-if></div><button onclick="{{ pakaiTitik }}" class="utama hijau">Pakai titik ini</button></div></div>
+</sc-if>
+
+<sc-if value="{{ isPeta }}">
+<div class="penuh"><div data-peta="sebaran" class="peta" aria-label="Peta sebaran residu"></div>
+<div class="judul-peta"><h1>Peta residu</h1><div>{{petaKet}}. {{petaTanpa}}</div><div class="legenda"><span><i style="background: #2A7420"></i>Diolah</span><span><i style="background: #B0400B; border-radius: 4px"></i>Ditahan</span></div></div>
+<sc-if value="{{ petaAda }}"><div class="kartu-peta"><sc-for list="{{ petaKartu }}" as="r"><button onclick="{{ r.buka }}" class="isi"><svg width="52" height="39" aria-hidden="true"><use href="{{ r.icon }}"></use></svg><span style="flex: 1; min-width: 0"><b>{{r.nama}}, {{r.kg}} kg</b><small>{{r.id}}, {{r.lokasi}}</small></span><span style="font-size: 14px; font-weight: 700; color: {{ r.warna }}; background: {{ r.latar }}; border-radius: {{ r.cap }}; padding: 6px 12px">{{r.hasil}}</span></button></sc-for></div></sc-if></div>
+</sc-if>
+
+<sc-if value="{{ isBantuan }}">
+<header class="kepala"><button onclick="{{ kembali }}" aria-label="Kembali" class="bulat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button><h1>Petunjuk pakai</h1></header><div tabindex="0" class="gulung"><div style="display: flex; flex-direction: column; gap: 3px"><sc-for list="{{ langkahKenal }}" as="l"><section style="background: #FFFFFF; border-radius: {{ l.sudut }}; padding: 14px 18px; display: flex; gap: 14px"><span class="nomor">{{l.no}}</span><div><h2 style="margin: 0; font-size: 17px; font-weight: 800">{{l.judul}}</h2><div style="font-size: 15px; line-height: 1.45">{{l.isi}}</div></div></section></sc-for></div>
+<h2 style="margin: 8px 0 0; font-size: 18px; font-weight: 800">Arti kata</h2><dl class="kamus"><sc-for list="{{ kamus }}" as="k"><div><dt>{{k.k}}</dt><dd>{{k.v}}</dd></div></sc-for></dl>
+<button onclick="{{ ulangKenalan }}" class="sedang">Lihat perkenalan lagi</button></div>
 </sc-if>
 
 <sc-if value="{{ adaNav }}">
-<div style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
-<nav aria-label="Menu utama" style="display: flex; gap: 4px; padding: 6px; border-radius: 34px; background: #16210F">
-<button onclick="{{ keBeranda }}" aria-label="Beranda" style="border: 0; min-height: 52px; min-width: 56px; padding: 0 16px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 700; background: {{ navALatar }}; color: {{ navA }}; cursor: pointer; transition: {{ pegas }}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg><sc-if value="{{ isBeranda }}"><span>Beranda</span></sc-if></button>
-<button onclick="{{ keStat }}" aria-label="Statistik" style="border: 0; min-height: 52px; min-width: 56px; padding: 0 16px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 700; background: {{ navBLatar }}; color: {{ navB }}; cursor: pointer; transition: {{ pegas }}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"></path></svg><sc-if value="{{ isStat }}"><span>Statistik</span></sc-if></button>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 1000; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<nav aria-label="Menu utama" style="display: flex; gap: 2px; padding: 5px; border-radius: 34px; background: #16210F">
+<button onclick="{{ keBeranda }}" aria-label="Beranda" style="border: 0; min-height: 52px; min-width: 46px; padding: 0 10px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 700; background: {{ navALatar }}; color: {{ navA }}; cursor: pointer; transition: {{ pegas }}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg><sc-if value="{{ isBeranda }}"><span>Beranda</span></sc-if></button>
+<button onclick="{{ kePeta }}" aria-label="Peta" style="border: 0; min-height: 52px; min-width: 46px; padding: 0 10px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 700; background: {{ navCLatar }}; color: {{ navC }}; cursor: pointer; transition: {{ pegas }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.500-4.700-7-8-7-11a7 7 0 0 1 14 0c0 3-2.500 6.300-7 11z"></path><circle cx="12" cy="10" r="2.500"></circle></svg><sc-if value="{{ isPeta }}"><span>Peta</span></sc-if></button>
+<button onclick="{{ keStat }}" aria-label="Statistik" style="border: 0; min-height: 52px; min-width: 46px; padding: 0 10px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 700; background: {{ navBLatar }}; color: {{ navB }}; cursor: pointer; transition: {{ pegas }}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"></path></svg><sc-if value="{{ isStat }}"><span>Statistik</span></sc-if></button>
 </nav>
-<button onclick="{{ mulai }}" style="min-height: 64px; padding: 0 20px 0 16px; border: 0; border-radius: 22px; background: #F6CB62; color: #2E2000; display: flex; align-items: center; gap: 8px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Cek baru</button>
+<button onclick="{{ mulai }}" style="min-height: 64px; padding: 0 14px 0 10px; flex: none; border: 0; border-radius: 22px; background: #F6CB62; color: #2E2000; display: flex; align-items: center; gap: 6px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Cek baru</button>
 </div>
 </sc-if>
 </div>
 </template>
 <script src="aturan.js"></script>
+<script src="lapangan.js"></script>
+<script src="pustaka/leaflet.js"></script>
+<script src="pustaka/qrcode.js"></script>
+<script src="paspor.js"></script>
+<script src="peta.js"></script>
 <script src="tampilan.js"></script>
 <script src="app.js"></script>
 </body>

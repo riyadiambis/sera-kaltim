@@ -8,7 +8,7 @@ Aplikasi web untuk membantu petugas taman di Samarinda menentukan nasib daun, ru
 
 **[Coba aplikasinya](https://riyadiambis.github.io/sera-kaltim/)** · [Lihat hasil uji aturan](https://riyadiambis.github.io/sera-kaltim/uji.html)
 
-> **In English:** a mobile web decision-support prototype for urban green waste in Samarinda, Indonesia. Fixed safety rules screen each batch first. Only batches that pass are ranked between compost, mulch, and biochar with multi-criteria analysis and a 1,000-run sensitivity test. Built with plain JavaScript, no runtime dependencies.
+> **In English:** a mobile web decision-support prototype for urban green waste in Samarinda, Indonesia. Fixed safety rules screen each batch first. Only batches that pass are ranked between compost, mulch, and biochar with multi-criteria analysis and a 1,000-run sensitivity test. Every batch gets a map location and a QR passport that opens its full decision trail on any phone, with no server. Built with plain JavaScript, no runtime dependencies.
 
 Status: purwarupa. Skor berasal dari literatur dan belum dikalibrasi dengan data lapangan Samarinda.
 
@@ -24,14 +24,22 @@ SERA-KALTIM memisahkan keduanya. Bahan yang gagal pemeriksaan keamanan langsung 
 | :---: | :---: | :---: |
 | <img src="docs/2-bahan.png" alt="Layar memilih jenis bahan, lokasi, berat, dan kondisi" width="100%"> | <img src="docs/3-cek-keamanan.png" alt="Layar pertanyaan keamanan bahan" width="100%"> | <img src="docs/4-hasil.png" alt="Layar hasil dengan rekomendasi mulsa dan perbandingan skor" width="100%"> |
 
-| Bahan ditahan | Rincian catatan | Statistik |
+| 4. Tempel paspor | Peta residu | Statistik |
 | :---: | :---: | :---: |
-| <img src="docs/5-ditahan.png" alt="Layar bahan ditahan karena tercampur sampah" width="100%"> | <img src="docs/6-rincian.png" alt="Layar rincian satu catatan beserta jawaban keamanannya" width="100%"> | <img src="docs/7-statistik.png" alt="Layar statistik pemenang untuk tiap prioritas" width="100%"> |
+| <img src="docs/6-paspor.png" alt="Layar paspor residu dengan kode QR" width="100%"> | <img src="docs/9-peta.png" alt="Peta sebaran residu di Samarinda" width="100%"> | <img src="docs/7-statistik.png" alt="Layar statistik dengan grafik donat dan simulasi" width="100%"> |
+
+| Tandai asal bahan | Bahan ditahan | Perkenalan |
+| :---: | :---: | :---: |
+| <img src="docs/10-lokasi.png" alt="Layar memilih titik asal bahan di peta" width="100%"> | <img src="docs/5-ditahan.png" alt="Layar bahan ditahan karena tercampur sampah" width="100%"> | <img src="docs/11-perkenalan.png" alt="Layar perkenalan dengan ilustrasi pesut Mahakam" width="100%"> |
 
 Lokasi dan catatan pada gambar adalah data contoh.
 
 ## Fitur
 
+- **Peta Samarinda dan koordinat**: asal bahan ditandai di peta atau lewat GPS, lalu semua catatan terlihat di satu peta sebaran.
+- **Paspor residu**: setiap tumpukan punya kode QR berisi asal, jawaban keamanan, dan alasan keputusannya. Bisa dibuka di HP lain tanpa server.
+- **Takaran lapangan**: kg, ton, karung, atau pikap, dengan perkiraan berat otomatis.
+- **Simpan otomatis**: isian yang belum selesai tidak hilang saat aplikasi tertutup.
 - **Penyaringan keamanan** dengan aturan tetap, sehingga setiap keputusan bisa diperiksa.
 - **Rekomendasi beserta alasannya**, termasuk pilihan yang dicoret dan langkah berikutnya.
 - **Uji kestabilan** 1.000 putaran yang mengacak bobot dan skor bersamaan.
@@ -80,6 +88,17 @@ Mutu hasil dan kebutuhan taman adalah penilaian ordinal rancangan tim. Batas ata
 
 TPA hanya pembanding. Biayanya dianggap paling baik, dan emisinya sekitar 400 kg CO2e per ton (Nordahl et al., 2020).
 
+### Perkiraan berat dari takaran
+
+| Bahan lepas | Berat jenis (kg/m3) | Dasar |
+| --- | --- | --- |
+| Daun | 133 | 200-250 lb/yd3, [US EPA, Appendix D](https://archive.epa.gov/epawaste/nonhaz/municipal/web/pdf/app-d.pdf) |
+| Rumput | 237 | 350-450 lb/yd3, US EPA, Appendix D |
+| Ranting | 75 | 127 lb/yd3, [Washington Department of Ecology (2019)](https://apps.ecology.wa.gov/publications/documents/1507004.pdf) |
+| Cabang | 208 | 350 lb/yd3, [Seattle Public Utilities](https://seattle.gov/documents/Departments/SPU/Documents/AnnualRecyclingReports_GeneralMeasurementStandards-ReportingGuidelines.pdf) |
+
+Isi karung 0,1 m3 dan bak pikap 1,5 m3 adalah asumsi tim. Angkanya perlu dicek dengan penimbangan di lapangan.
+
 </details>
 
 ## Pengujian
@@ -92,13 +111,15 @@ TPA hanya pembanding. Biayanya dianggap paling baik, dan emisinya sekitar 400 kg
 
 ## Teknologi
 
-HTML, CSS, dan JavaScript tanpa framework dan tanpa proses build. Data disimpan di `localStorage`, mode tanpa internet memakai service worker, dan aplikasi diterbitkan lewat GitHub Pages.
+HTML, CSS, dan JavaScript tanpa framework dan tanpa proses build. Data disimpan di `localStorage`, mode tanpa internet memakai service worker, dan aplikasi diterbitkan lewat GitHub Pages. Peta memakai [Leaflet](https://leafletjs.com) (BSD-2-Clause) dengan data OpenStreetMap, dan kode QR memakai [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
 
 | Berkas | Isi |
 | --- | --- |
 | `aturan.js` | Aturan, rentang literatur, dan uji 1.000 putaran |
 | `app.js`, `tampilan.js` | Alur layar dan mesin tampilan |
 | `index.html`, `gaya.css` | Tampilan |
+| `lapangan.js`, `peta.js` | Titik acuan, takaran, dan peta |
+| `paspor.js` | Isi dan pembacaan kode QR |
 | `sw.js` | Mode tanpa internet |
 | `skenario.js`, `tests/uji.js`, `uji.html` | Skenario dan pengujian |
 
@@ -115,7 +136,9 @@ node tests/uji.js             # jalankan pengujian
 
 - Catatan hanya tersimpan di browser masing-masing dan tidak dikirim ke server.
 - Belum ada login. Siapa pun yang memegang perangkatnya bisa membaca dan menghapus riwayat.
-- Tidak ada skrip, font, atau pelacak dari situs lain.
+- Tidak ada skrip, font, atau pelacak dari situs lain. Gambar peta diambil dari OpenStreetMap, jadi bagian peta yang belum pernah dibuka memerlukan internet.
+- Lokasi HP hanya dibaca saat tombol Lokasi saya ditekan. Koordinat ikut tersimpan di dalam kode QR, jadi siapa pun yang memindainya bisa melihat asal bahan.
+- Isi kode QR tidak ditandatangani. Paspor memudahkan penelusuran, tetapi belum membuktikan keaslian catatan.
 - Hasilnya berarti lolos penyaringan awal, bukan jaminan bahwa bahan aman.
 
 ## Pengembang
