@@ -71,7 +71,7 @@ Lokasi dan catatan pada gambar adalah data contoh.
 - **Foto bukti** sebelum dan sesudah diolah. Foto dikecilkan, dan data lokasi bawaan kamera dihapus.
 - **Kata sehari-hari**: halaman petugas memakai kata yang mudah. Istilah kajian dan nomor aturan hanya ada di catatan, Statistik, dan halaman uji.
 - **Mode malam** mengikuti pengaturan perangkat, dan bisa diganti kapan saja.
-- **Data terpusat (opsional)**: petugas mencatat tanpa internet, lalu catatan terkirim sendiri saat online. Pengawas melihat semua catatan dan menyetujuinya, admin mengelola akun. Fitur ini aktif setelah server dipasang.
+- **Data terpusat (opsional)**: petugas mencatat tanpa internet, lalu catatan terkirim sendiri saat online. Pengawas melihat semua catatan dan menyetujuinya, admin mengelola akun. Tanpa akun, aplikasi tetap bisa dipakai penuh di perangkat sendiri.
 - **Cek akhir**: catatan baru bisa ditandai selesai setelah ciri hasilnya diperiksa. Bahan dari tepi jalan wajib lolos uji logam berat.
 - **Uji kestabilan** 1.000 putaran yang mengacak bobot dan skor bersamaan.
 - **Riwayat yang bisa ditelusuri** sampai jawaban, alat, dan aturan yang aktif, serta bisa diunduh sebagai tabel (CSV).
@@ -204,9 +204,9 @@ node --no-warnings server/uji.js   # uji server, butuh Node 22.13 ke atas
 
 ## Privasi dan batasan
 
-- Tanpa server, catatan dan foto hanya tersimpan di browser masing-masing. Situs GitHub Pages ini belum tersambung ke server.
-- Kalau server dipasang, catatan, foto, dan nama petugas dikirim ke sana. Sandi disimpan sebagai hash scrypt, dan setiap perubahan tercatat.
-- Tanpa server tidak ada login. Siapa pun yang memegang perangkatnya bisa membaca dan menghapus riwayat.
+- Tanpa akun, catatan dan foto hanya tersimpan di browser masing-masing, dan tidak ada yang dikirim ke server.
+- Setelah masuk dengan akun, catatan, foto, dan nama petugas dikirim ke server uji coba milik pengembang. Jangan memakai data resmi sebelum ada persetujuan dinas. Sandi disimpan sebagai hash scrypt, dan setiap perubahan tercatat.
+- Tanpa akun tidak ada login. Siapa pun yang memegang perangkatnya bisa membaca dan menghapus riwayat.
 - Tidak ada skrip, font, atau pelacak dari situs lain. Gambar peta dan nama jalan diambil dari OpenStreetMap, dan titik yang dipilih dikirim ke layanan Nominatim untuk mencari nama jalannya. Karena itu, bagian peta yang belum pernah dibuka memerlukan internet.
 - Nama petugas boleh dikosongkan. Kalau diisi, nama itu tersimpan di perangkat dan ikut di berkas CSV, tetapi tidak dimasukkan ke kode QR.
 - Lokasi HP hanya dibaca saat tombol Lokasi saya ditekan. Koordinat ikut tersimpan di dalam kode QR, jadi siapa pun yang memindainya bisa melihat asal bahan.
