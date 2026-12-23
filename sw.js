@@ -1,7 +1,7 @@
 // Ambil versi terbaru dulu. Simpanan hanya dipakai saat tidak ada internet.
-const SIMPANAN = 'sera-kaltim-v2';
+const SIMPANAN = 'sera-kaltim-v3';
 const UBIN = 'sera-kaltim-ubin', MAKS_UBIN = 300;
-const BERKAS = ['./', 'index.html', 'gaya.css', 'aturan.js', 'tampilan.js', 'app.js', 'lapangan.js', 'paspor.js', 'peta.js', 'pustaka/leaflet.js', 'pustaka/leaflet.css', 'pustaka/qrcode.js', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png', 'gambar/pesut-1.webp', 'gambar/pesut-2.webp', 'gambar/pesut-3.webp', 'skenario.js', 'halaman-uji.js', 'uji.html', 'qr.png', 'font/jakarta.woff2', 'font/font.css'];
+const BERKAS = ['./', 'index.html', 'gaya.css', 'aturan.js', 'tampilan.js', 'app.js', 'lapangan.js', 'paspor.js', 'peta.js', 'pustaka/leaflet.js', 'pustaka/leaflet.css', 'pustaka/qrcode.js', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png', 'gambar/pesut-1.webp', 'gambar/komodo.svg', 'gambar/bekantan.svg', 'gambar/cenderawasih.svg', 'skenario.js', 'halaman-uji.js', 'uji.html', 'qr.png', 'font/jakarta.woff2', 'font/font.css'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(SIMPANAN).then((c) => c.addAll(BERKAS))); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('sera-kaltim-') && x !== SIMPANAN && x !== UBIN).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 // Potongan peta yang pernah dilihat disimpan, supaya tetap tampil saat sinyal hilang

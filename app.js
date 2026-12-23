@@ -163,9 +163,10 @@
     ['Menang di 83% simulasi', 'Pilihan itu tetap terbaik di 830 dari 1.000 hitungan dengan angka yang diubah-ubah.'], ['R1 sampai R10', 'Nomor aturan yang dipakai, supaya alasannya bisa dicek.']
   ].map(([k, v]) => ({ k, v }));
   const LANGKAH_KENAL = [
-    { judul: 'Catat bahannya', isi: 'Pilih jenisnya, tandai tempatnya di peta, lalu isi takarannya. Boleh pakai karung atau pikap.', gambar: 'gambar/pesut-1.webp', alt: 'Pesut Mahakam membawa keranjang berisi daun dan ranting' },
-    { judul: 'Jawab yang kamu lihat', isi: 'Kalau ragu, pilih Tidak tahu. Bahan yang berisiko akan ditahan dulu.', gambar: 'gambar/pesut-2.webp', alt: 'Pesut memeriksa daun berbercak dengan kaca pembesar' },
-    { judul: 'Tempel paspornya', isi: 'Setiap catatan punya kode QR. Tempel di tumpukan, supaya siapa pun bisa mengecek asalnya.', gambar: 'gambar/pesut-3.webp', alt: 'Pesut menempelkan label berkode QR pada tumpukan ranting' }
+    { judul: 'Catat bahannya', isi: 'Pilih jenisnya, tandai tempatnya di peta, lalu isi takarannya. Boleh pakai karung atau pikap.', gambar: 'gambar/pesut-1.webp', hewan: 'Pesut Mahakam, Kalimantan Timur', alt: 'Pesut Mahakam membawa keranjang berisi daun dan ranting' },
+    { judul: 'Jawab yang kamu lihat', isi: 'Kalau ragu, pilih Tidak tahu. Bahan yang berisiko akan ditahan dulu.', gambar: 'gambar/komodo.svg', hewan: 'Komodo, Nusa Tenggara Timur', alt: 'Komodo memeriksa daun berbercak dengan kaca pembesar' },
+    { judul: 'Lihat olahannya', isi: 'Kompos, mulsa, atau biochar. Kamu juga bisa melihat alasannya.', gambar: 'gambar/bekantan.svg', hewan: 'Bekantan, Kalimantan', alt: 'Bekantan memeluk karung berisi kompos yang bertunas' },
+    { judul: 'Tempel paspornya', isi: 'Setiap catatan punya kode QR. Tempel di tumpukan, supaya siapa pun bisa mengecek asalnya.', gambar: 'gambar/cenderawasih.svg', hewan: 'Cenderawasih, Papua', alt: 'Cenderawasih di atas tumpukan ranting membawa kartu berkode QR' }
   ];
   const tutupKenalan = () => { try { localStorage.setItem(KENAL, '1'); } catch { /* tidak apa-apa */ } ubah({ kenalan: 0 }); };
   const jaring = (sk) => [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([x, y], i) => `${(100 + x * sk[i] * 14).toFixed(1)},${(84 + y * sk[i] * 14).toFixed(1)}`).join(' ');
@@ -286,16 +287,16 @@
       bidikTeks: S.bidik.join(', '), bidikNama: namaPilih || (S.cariNama ? 'Mencari nama jalan...' : 'Nama jalan belum ketemu'), bidikKet: S.pesanGps || (!diSamarinda(S.bidik) ? 'Titik ini di luar Samarinda' : dekat.meter < 100 ? 'Tepat di taman ini' : `${dekat.meter < 1000 ? Math.round(dekat.meter / 10) * 10 + ' m' : (dekat.meter / 1000).toFixed(1).replace('.', ',') + ' km'} dari ${dekat.nama}`),
       tamanList: TAMAN.map((x) => ({ nama: x.nama, pilih: () => { cariNama(x.titik); ubah({ bidik: x.titik, pesanGps: '' }); PETA.terbang(x.titik); } })),
       // Nama yang diketik sendiri tidak ditimpa. Nama otomatis ikut berubah saat titiknya dipindah.
-      pakaiTitik: () => { const ketik = S.lokasi.trim() && S.lokasi !== S.lokasiOto; S = { ...S, titik: S.bidik, ...(ketik ? {} : { lokasi: namaPilih, lokasiOto: namaPilih, menungguNama: !namaPilih && S.cariNama }) }; simpanIsian(S); gambarUlang(); kembali(); },
+      pakaiTitik: () => { const luncur = PETA.berhenti(); if (luncur) { cariNama(luncur); S = { ...S, bidik: luncur }; } const d = terdekat(S.bidik), namaPilih = d.meter < 100 ? d.nama : S.namaTitik, ketik = S.lokasi.trim() && S.lokasi !== S.lokasiOto; S = { ...S, titik: S.bidik, ...(ketik ? {} : { lokasi: namaPilih, lokasiOto: namaPilih, menungguNama: !namaPilih && S.cariNama }) }; simpanIsian(S); gambarUlang(); kembali(); },
       adaIsian: S.screen === 'beranda' && adaIsian(S), isianTeks: `${BAHAN[S.bahan].nama}${S.lokasi.trim() ? ' dari ' + S.lokasi.trim() : ''}`,
       lanjutkan: set({ screen: S.lokasi.trim() && kgSah(S) ? 'cek' : 'bahan' }), buangIsian: set({ ...KOSONG }),
       petaKet: berTitik.length ? `${berTitik.length} tumpukan tercatat` : 'Belum ada catatan bertitik', petaTanpa: S.log.length > berTitik.length ? `${S.log.length - berTitik.length} catatan belum punya titik.` : '',
       petaAda: !!g, petaKartu: g ? barisRiwayat(g.isi) : [], tutupKartu: set({ petaId: null }),
       donat: kgHasil.filter((x) => x.kg).map((x) => { const pj = x.kg / total * KEL, o = { warna: W[x.nama], garis: `${Math.max(pj - 3, 1).toFixed(1)} ${KEL.toFixed(1)}`, geser: (-mulai).toFixed(1), label: x.nama, teks: `${x.kg.toLocaleString('id-ID')} kg` }; mulai += pj; return o; }),
       radar: (() => { const t = tengah(S.bahan, S.statButuh); return Object.keys(JALUR).map((k) => ({ titik: jaring(t[k]), warna: WARNA[k], nama: JALUR[k] })); })(), radarGaris: [1, 3, 5].map((n) => ({ titik: jaring([n, n, n, n]) })),
-      keBantuan: set({ screen: 'bantuan' }), kamus: KAMUS, langkahKenal: LANGKAH_KENAL.map((x, i) => ({ ...x, no: i + 1, sudut: susun(i, 3) })), ulangKenalan: set({ screen: 'beranda', kenalan: 1 }),
-      isKenalan: S.screen === 'beranda' && S.kenalan > 0, kenal: LANGKAH_KENAL[(S.kenalan || 1) - 1], kenalTombol: S.kenalan === 3 ? 'Mulai pakai' : 'Lanjut', kenalLanjut: () => (S.kenalan === 3 ? tutupKenalan() : ubah({ kenalan: S.kenalan + 1 })), tutupKenalan,
-      kenalTitik: [1, 2, 3].map((i) => ({ lebar: i === S.kenalan ? '30px' : '10px', warna: i === S.kenalan ? '#F6CB62' : '#4C8740' })), kenalKe: `Langkah ${S.kenalan} dari 3`
+      keBantuan: set({ screen: 'bantuan' }), kamus: KAMUS, langkahKenal: LANGKAH_KENAL.map((x, i) => ({ ...x, no: i + 1, sudut: susun(i, LANGKAH_KENAL.length) })), ulangKenalan: set({ screen: 'beranda', kenalan: 1 }),
+      isKenalan: S.screen === 'beranda' && S.kenalan > 0, kenal: LANGKAH_KENAL[(S.kenalan || 1) - 1], kenalTombol: S.kenalan === LANGKAH_KENAL.length ? 'Mulai pakai' : 'Lanjut', kenalLanjut: () => (S.kenalan === LANGKAH_KENAL.length ? tutupKenalan() : ubah({ kenalan: S.kenalan + 1 })), tutupKenalan,
+      kenalTitik: LANGKAH_KENAL.map((_, n) => n + 1).map((i) => ({ lebar: i === S.kenalan ? '30px' : '10px', warna: i === S.kenalan ? '#F6CB62' : '#4C8740' })), kenalKe: `Langkah ${S.kenalan} dari ${LANGKAH_KENAL.length}`
     };
   }
   let ingatQR = { id: '', gambar: null };

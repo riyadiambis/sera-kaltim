@@ -32,6 +32,8 @@ SERA-KALTIM memisahkan keduanya. Bahan yang gagal pemeriksaan keamanan langsung 
 | :---: | :---: | :---: |
 | <img src="docs/10-lokasi.png" alt="Layar memilih titik asal bahan di peta" width="100%"> | <img src="docs/5-ditahan.png" alt="Layar bahan ditahan karena tercampur sampah" width="100%"> | <img src="docs/11-perkenalan.png" alt="Layar perkenalan dengan ilustrasi pesut Mahakam" width="100%"> |
 
+<img src="docs/12-hewan.png" alt="Empat layar perkenalan: pesut Mahakam, komodo, bekantan, dan cenderawasih" width="100%">
+
 Lokasi dan catatan pada gambar adalah data contoh.
 
 ## Fitur
@@ -143,4 +145,4 @@ node tests/uji.js             # jalankan pengujian
 
 ## Pengembang
 
-Arah produk, aturan, dan pengujian aplikasi dipimpin oleh **Rahmat Riyadi** ([GitHub](https://github.com/riyadiambis), [LinkedIn](https://www.linkedin.com/in/riyadi-ofisharu)), mahasiswa Informatika Universitas Mulawarman. Konsep SERA-KALTIM disusun bersama tim. Kode ditulis dengan bantuan Claude, asisten AI dari Anthropic. Ilustrasi pesut dibuat dengan Gemini.
+Arah produk, aturan, dan pengujian aplikasi dipimpin oleh **Rahmat Riyadi** ([GitHub](https://github.com/riyadiambis), [LinkedIn](https://www.linkedin.com/in/riyadi-ofisharu)), mahasiswa Informatika Universitas Mulawarman. Konsep SERA-KALTIM disusun bersama tim. Kode ditulis dengan bantuan Claude, asisten AI dari Anthropic. Ilustrasi pesut dibuat dengan Gemini, sedangkan komodo, bekantan, dan cenderawasih digambar sebagai SVG bergerak dengan bantuan Claude.

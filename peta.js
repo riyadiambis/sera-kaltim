@@ -21,7 +21,8 @@
         buang();
         aktif = { el, o, peta: buatPeta(el, o), lapis: null, kunci: '' };
         const p = aktif.peta;
-        p.on('moveend', () => { const c = p.getCenter(); if (aktif && aktif.o.geser) aktif.o.geser([+c.lat.toFixed(5), +c.lng.toFixed(5)]); });
+        p.on('dragend', () => { if (aktif) aktif.meluncur = true; });
+        p.on('moveend', () => { if (aktif) aktif.meluncur = false; const c = p.getCenter(); if (aktif && aktif.o.geser) aktif.o.geser([+c.lat.toFixed(5), +c.lng.toFixed(5)]); });
         if (o.jenis === 'sebaran' && o.tanda.length > 1) p.fitBounds(o.tanda.map((m) => m.titik), { paddingTopLeft: [40, 150], paddingBottomRight: [40, 130], maxZoom: 15, animate: false });
       }
       aktif.o = o;
@@ -34,6 +35,8 @@
         return o.jenis === 'sebaran' ? t.on('click', () => aktif.o.buka(m.id)) : t;
       })).addTo(aktif.peta);
     },
+    // Peta masih meluncur setelah digeser: hentikan dan pakai titik yang sedang terlihat
+    berhenti() { if (!aktif || !aktif.meluncur) return null; aktif.peta.stop(); if (aktif) aktif.meluncur = false; const c = aktif.peta.getCenter(); return [+c.lat.toFixed(5), +c.lng.toFixed(5)]; },
     terbang(titik, zoom = 17) { if (aktif) aktif.peta.setView(titik, zoom, { animate: !matchMedia('(prefers-reduced-motion: reduce)').matches }); }
   };
 })();
