@@ -49,4 +49,10 @@ for (const j of Object.keys(S.JALUR)) for (const bahan of Object.keys(S.COCOK)) 
 }
 lapor(rusak === 0, 'Langkah kerja lengkap untuk semua olahan, bahan, kondisi, dan berat');
 lapor(!!O.syarat('biochar', 'basah') && !O.syarat('biochar', 'kering') && !O.syarat('mulsa', 'basah') && O.cekSelesai('kompos', ['R4']).length === 4 && O.cekSelesai('mulsa', []).length === 2, 'Bahan basah diberi syarat kering sebelum biochar, dan bahan tepi jalan wajib lolos uji logam berat');
+const kap = { pencacah: 500, komposter: 100, pirolisis: 200 };
+lapor(O.hari('mulsa', 'ranting', 2000, kap) === 4 && O.hari('kompos', 'ranting', 2000, kap) === 20 && O.hari('mulsa', 'daun', 2000, kap) === null && O.hari('biochar', 'cabang', 1, kap) === 1 && O.hari('mulsa', 'ranting', 2000, { pencacah: null }) === null, 'Hari kerja dihitung dari alat yang paling lambat, dan kosong kalau kapasitasnya tidak diisi');
+lapor(O.lebihCepat(['mulsa', 'biochar'], (j) => ({ mulsa: 4, biochar: 10 }[j])) === 'mulsa' && O.lebihCepat(['mulsa', 'biochar'], () => 3) === null && O.lebihCepat(['mulsa', 'biochar'], (j) => (j === 'mulsa' ? null : 2)) === null, 'Yang lebih cepat hanya dipilih kalau semua waktunya diketahui');
+const P = require('../laporan.js'), R = (o) => ({ kg: 100, bahan: 'daun', hasil: 'Kompos', tahap: 'siap', diperiksa: '2026-12-05', aturan: [], ...o });
+const lap = P.susun([R({}), R({ kg: 50, hasil: 'Ditahan', tahap: null, ganti: 'SR-009' }), R({ kg: 50, tahap: 'selesai', aturan: ['R4'], takar: { n: 2, satuan: 'karung' } }), R({ kg: 30, hasil: 'Ditahan', tahap: null }), R({ kg: 999, diperiksa: '2026-11-30' })], '2026-12');
+lapor(lap.kg === 180 && lap.n === 3 && lap.olahKg === 150 && lap.selesaiKg === 50 && lap.tahanKg === 30 && lap.kira === 1 && lap.uji === 1, 'Rekap bulanan benar, dan catatan yang sudah dicek ulang tidak dihitung dua kali');
 process.exit(gagal ? 1 : 0);

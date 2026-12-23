@@ -69,6 +69,15 @@
     ...((aturan || []).includes('R4') ? ['Hasil uji logam beratnya lolos'] : [])
   ];
 
-  const api = { RUMPUT, DAUN, untukCN, untukAir, campuran, langkah, syarat, cekSelesai };
+  // Perkiraan hari kerja: berat dibagi kesanggupan alat yang paling lambat. Mulsa daun dan rumput tidak butuh alat.
+  const hari = (jalur, bahan, kg, kap) => {
+    const pakai = jalur === 'biochar' ? ['pirolisis'] : [...(kayuKah(bahan) ? ['pencacah'] : []), ...(jalur === 'kompos' ? ['komposter'] : [])];
+    const batas = pakai.map((k) => kap[k]);
+    return kg > 0 && batas.length && batas.every((x) => x > 0) ? Math.ceil(kg / Math.min(...batas)) : null;
+  };
+  // Pilihan yang paling cepat, hanya kalau semua waktunya diketahui dan memang ada yang lebih cepat
+  const lebihCepat = (daftar, f) => { const w = daftar.map((j) => [j, f(j)]); if (w.length < 2 || w.some((x) => !x[1])) return null; w.sort((a, b) => a[1] - b[1]); return w[0][1] < w[1][1] ? w[0][0] : null; };
+
+  const api = { RUMPUT, DAUN, untukCN, untukAir, campuran, langkah, syarat, cekSelesai, hari, lebihCepat };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else akar.OLAH = api;
 })(typeof window !== 'undefined' ? window : globalThis);

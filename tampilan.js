@@ -16,11 +16,12 @@
       const e = n.cloneNode(false);
       e._aksi = {};
       for (const a of [...n.attributes]) {
-        if (!a.value.includes('{{')) continue;
+        if (!a.value.includes('{{')) { if (window.MALAM.gelap) { const w = window.MALAM.warna(a.name, a.value); if (w !== a.value) e.setAttribute(a.name, w); } continue; }
         const v = isi(s, a.value);
         if (a.name.startsWith('on')) { e.removeAttribute(a.name); e._aksi[a.name.slice(2)] = v; }
         else if (a.name === 'checked' || a.name === 'disabled' || a.name === 'selected') { v ? e.setAttribute(a.name, '') : e.removeAttribute(a.name); }
-        else e.setAttribute(a.name, v == null ? '' : v);
+        else if (a.name === 'src' && !v) e.removeAttribute('src');
+        else e.setAttribute(a.name, v == null ? '' : window.MALAM.warna(a.name, v));
       }
       buat(n, s, e);
       wadah.appendChild(e);

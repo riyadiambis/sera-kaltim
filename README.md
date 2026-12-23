@@ -34,6 +34,10 @@ SERA-KALTIM memisahkan keduanya. Bahan yang gagal pemeriksaan keamanan langsung 
 
 <img src="docs/12-hewan.png" alt="Empat layar perkenalan: pesut Mahakam, komodo, bekantan, dan cenderawasih" width="100%">
 
+| Mode malam | Laporan bulanan |
+| :---: | :---: |
+| <img src="docs/17-malam.png" alt="Beranda dalam mode malam" width="60%"> | <img src="docs/18-laporan.png" alt="Laporan bulanan dengan rekap berat" width="60%"> |
+
 ### Laptop dan tablet
 
 <img src="docs/13-laptop.png" alt="Hasil di laptop dengan ringkasan langkah di sisi kanan" width="100%">
@@ -62,6 +66,11 @@ Lokasi dan catatan pada gambar adalah data contoh.
 - **Rekomendasi beserta alasannya**, termasuk pilihan yang dicoret dan langkah berikutnya.
 - **Tanda hampir setara**: kalau dua olahan nilainya terlalu dekat, aplikasi tidak memaksakan satu pemenang. Petugas yang memilih, dan pilihannya tercatat.
 - **Cara mengolah yang rinci**: takaran campuran kompos, tebal mulsa, luas yang bisa ditutup, dan syarat kering untuk biochar, dihitung dari jenis, kondisi, dan berat bahan.
+- **Kapasitas alat**: kalau kesanggupan alat per hari diisi, aplikasi menghitung lama pengerjaan. Saat dua pilihan hampir setara, yang lebih cepat selesai didahulukan.
+- **Laporan bulanan** siap cetak satu halaman, lengkap dengan rekap menurut olahan, bahan, dan lokasi, serta berat untuk jenis Kayu, Ranting, dan Daun di SIPSN.
+- **Foto bukti** sebelum dan sesudah diolah. Foto dikecilkan, dan data lokasi bawaan kamera dihapus.
+- **Mode malam** mengikuti pengaturan perangkat, dan bisa diganti kapan saja.
+- **Data terpusat (opsional)**: petugas mencatat tanpa internet, lalu catatan terkirim sendiri saat online. Pengawas melihat semua catatan dan menyetujuinya, admin mengelola akun. Fitur ini aktif setelah server dipasang.
 - **Cek akhir**: catatan baru bisa ditandai selesai setelah ciri hasilnya diperiksa. Bahan dari tepi jalan wajib lolos uji logam berat.
 - **Uji kestabilan** 1.000 putaran yang mengacak bobot dan skor bersamaan.
 - **Riwayat yang bisa ditelusuri** sampai jawaban, alat, dan aturan yang aktif, serta bisa diunduh sebagai CSV.
@@ -159,6 +168,7 @@ Isi karung 0,1 m3 dan bak pikap 1,5 m3 adalah asumsi tim. Angkanya perlu dicek d
 
 - 13 skenario keputusan sesuai dengan hasil yang diharapkan.
 - 419.904 kombinasi masukan diperiksa, tanpa pelanggaran aturan.
+- 30 pemeriksaan server: izin tiap peran, tebakan sandi, catatan rusak, kiriman ganda, dan cadangan.
 - Resep campuran dicocokkan dengan contoh hitungan Cornell, dan langkah kerja diperiksa untuk semua olahan, bahan, dan kondisi.
 - Pengujian ini memeriksa aturan aplikasi, bukan mutu produk atau kinerja di lapangan.
 
@@ -166,7 +176,7 @@ Isi karung 0,1 m3 dan bak pikap 1,5 m3 adalah asumsi tim. Angkanya perlu dicek d
 
 ## Teknologi
 
-HTML, CSS, dan JavaScript tanpa framework dan tanpa proses build. Data disimpan di `localStorage`, mode tanpa internet memakai service worker, dan aplikasi diterbitkan lewat GitHub Pages. Peta memakai [Leaflet](https://leafletjs.com) (BSD-2-Clause) dengan data OpenStreetMap, dan kode QR memakai [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
+HTML, CSS, dan JavaScript tanpa framework dan tanpa proses build. Data disimpan di `localStorage` dan foto di IndexedDB, mode tanpa internet memakai service worker, dan aplikasi diterbitkan lewat GitHub Pages. Peta memakai [Leaflet](https://leafletjs.com) (BSD-2-Clause) dengan data OpenStreetMap, dan kode QR memakai [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
 
 | Berkas | Isi |
 | --- | --- |
@@ -175,6 +185,8 @@ HTML, CSS, dan JavaScript tanpa framework dan tanpa proses build. Data disimpan 
 | `index.html`, `gaya.css` | Tampilan |
 | `olah.js` | Resep campuran, langkah kerja, dan cek akhir |
 | `lapangan.js`, `peta.js` | Titik acuan, takaran, dan peta |
+| `laporan.js`, `foto.js`, `malam.js` | Rekap bulanan, foto bukti, dan mode malam |
+| `kirim.js`, `server/` | Pengiriman otomatis dan server opsional (Node dan SQLite, tanpa pustaka tambahan) |
 | `paspor.js` | Isi dan pembacaan kode QR |
 | `sw.js` | Mode tanpa internet |
 | `skenario.js`, `tests/uji.js`, `uji.html` | Skenario dan pengujian |
@@ -185,18 +197,20 @@ HTML, CSS, dan JavaScript tanpa framework dan tanpa proses build. Data disimpan 
 git clone https://github.com/riyadiambis/sera-kaltim.git
 cd sera-kaltim
 python3 -m http.server 8000   # buka http://localhost:8000
-node tests/uji.js             # jalankan pengujian
+node tests/uji.js             # uji aturan
+node --no-warnings server/uji.js   # uji server, butuh Node 22.13 ke atas
 ```
 
 ## Privasi dan batasan
 
-- Catatan hanya tersimpan di browser masing-masing dan tidak dikirim ke server.
-- Belum ada login. Siapa pun yang memegang perangkatnya bisa membaca dan menghapus riwayat.
+- Tanpa server, catatan dan foto hanya tersimpan di browser masing-masing. Situs GitHub Pages ini belum tersambung ke server.
+- Kalau server dipasang, catatan, foto, dan nama petugas dikirim ke sana. Sandi disimpan sebagai hash scrypt, dan setiap perubahan tercatat.
+- Tanpa server tidak ada login. Siapa pun yang memegang perangkatnya bisa membaca dan menghapus riwayat.
 - Tidak ada skrip, font, atau pelacak dari situs lain. Gambar peta dan nama jalan diambil dari OpenStreetMap, dan titik yang dipilih dikirim ke layanan Nominatim untuk mencari nama jalannya. Karena itu, bagian peta yang belum pernah dibuka memerlukan internet.
 - Nama petugas boleh dikosongkan. Kalau diisi, nama itu tersimpan di perangkat dan ikut di berkas CSV, tetapi tidak dimasukkan ke kode QR.
 - Lokasi HP hanya dibaca saat tombol Lokasi saya ditekan. Koordinat ikut tersimpan di dalam kode QR, jadi siapa pun yang memindainya bisa melihat asal bahan.
 - Isi kode QR tidak ditandatangani. Paspor memudahkan penelusuran, tetapi belum membuktikan keaslian catatan.
-- Berat bahan memengaruhi takaran dan langkah kerja, tetapi belum memengaruhi pilihan olahannya. Kapasitas alat dan jumlah tenaga belum dihitung.
+- Berat bahan memengaruhi takaran dan langkah kerja, tetapi belum memengaruhi pilihan olahannya. Kapasitas alat baru dipakai untuk menghitung lama kerja dan memilih di antara dua pilihan yang hampir setara. Jumlah tenaga belum dihitung.
 - Hasilnya berarti lolos penyaringan awal, bukan jaminan bahwa bahan aman.
 
 ## Pengembang
