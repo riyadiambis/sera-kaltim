@@ -101,7 +101,7 @@
 <header style="flex: none; padding: 16px 20px 12px; display: flex; align-items: center; gap: 12px">
 <button onclick="{{ kembali }}" aria-label="Kembali" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #DDE8CC; display: grid; place-items: center; cursor: pointer; color: #16210F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
 <h1 style="flex: 1; margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em">Bahannya apa?</h1>
-<div role="img" aria-label="Langkah 1 dari 2" style="display: flex; gap: 5px"><span style="width: 30px; height: 10px; border-radius: 5px; background: #2A7420"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #BBD0A4"></span></div>
+<div role="img" aria-label="{{ langkahKe }}" style="display: flex; gap: 5px"><sc-for list="{{ titikLangkah }}" as="t"><span style="width: {{ t.lebar }}; height: 10px; border-radius: 5px; background: {{ t.warna }}"></span></sc-for></div>
 </header>
 <div tabindex="0" class="gulir gulir-bahan" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 20px 16px; display: flex; flex-direction: column; gap: 14px">
 <sc-if value="{{ adaMode }}"><section class="isian mode"><div><b>{{modeTeks}}</b><div>{{modeKet}}</div></div><button onclick="{{ batalMode }}" class="kecil">Batal</button></section></sc-if>
@@ -112,7 +112,7 @@
 <span style="font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.01em">{{m.nama}}</span></button>
 </sc-for>
 </div>
-<section class="kartu-lokasi"><label style=" display: flex; flex-direction: column; gap: 2px; cursor: text"><span style="font-weight: 700; font-size: 0.9375rem; color: #465240">Diambil dari mana?</span><input type="text" value="{{ lokasi }}" oninput="{{ ketikLokasi }}" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="{{ petunjukLokasi }}" style="border: 0; padding: 4px 0; min-height: 32px; background: transparent; font: inherit; font-size: 1.125rem; font-weight: 700; color: #16210F; width: 100%"></label><button onclick="{{ keLokasi }}" class="tandai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.500-4.700-7-8-7-11a7 7 0 0 1 14 0c0 3-2.500 6.300-7 11z"></path><circle cx="12" cy="10" r="2.500"></circle></svg><span>{{tombolTitik}}</span><sc-if value="{{ adaTitik }}"><small>{{titikTeks}}</small></sc-if></button></section>
+<section class="kartu-lokasi"><label style=" display: flex; flex-direction: column; gap: 2px; cursor: text"><span style="font-weight: 700; font-size: 0.9375rem; color: #465240">{{labelLokasi1}}</span><input type="text" value="{{ lokasi }}" oninput="{{ ketikLokasi }}" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="{{ petunjukLokasi }}" style="border: 0; padding: 4px 0; min-height: 32px; background: transparent; font: inherit; font-size: 1.125rem; font-weight: 700; color: #16210F; width: 100%"></label><button onclick="{{ keLokasi }}" class="tandai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.500-4.700-7-8-7-11a7 7 0 0 1 14 0c0 3-2.500 6.300-7 11z"></path><circle cx="12" cy="10" r="2.500"></circle></svg><span>{{tombolTitik}}</span><sc-if value="{{ adaTitik }}"><small>{{titikTeks}}</small></sc-if></button><label class="tanpa-asal"><span>Asalnya tidak diketahui</span><input type="checkbox" role="switch" checked="{{ asalGelap }}" onchange="{{ ubahAsal }}" style="appearance: none; -webkit-appearance: none; flex: none; width: 58px; height: 34px; margin: 0; border-radius: 17px; background: {{ sakelarAsal }}; cursor: pointer"></label></section>
 <div style="background: #FFFFFF; border-radius: 28px; padding: 14px 14px 14px; display: flex; flex-direction: column; gap: 10px"><div style="flex-wrap: wrap; padding-left: 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <div style="font-weight: 700; font-size: 1.0625rem; white-space: nowrap">Berat</div>
 <div style="display: flex; align-items: center; gap: 6px">
@@ -122,7 +122,7 @@
 </div>
 </div>
 <div role="group" aria-label="Satuan berat" class="empat"><sc-for list="{{ satuanList }}" as="s"><button onclick="{{ s.pilih }}" aria-pressed="{{ s.aktif }}" style="border-radius: {{ s.bentuk }}; background: {{ s.latar }}; color: {{ s.warna }}; transition: {{ pegas }}">{{s.nama}}</button></sc-for></div><sc-if value="{{ adaKira }}"><div style="font-size: 0.875rem; color: #465240; padding-left: 6px">{{kiraTeks}}</div></sc-if></div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px">
+<div role="group" aria-label="Kondisi bahan" class="kondisi" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px">
 <sc-for list="{{ kondisiList }}" as="k">
 <button onclick="{{ k.pilih }}" aria-pressed="{{ k.aktif }}" style="min-height: 60px; border: 0; border-radius: {{ k.bentuk }}; background: {{ k.latar }}; color: {{ k.warna }}; font: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; transition: {{ pegas }}">{{k.nama}}</button>
 </sc-for>
@@ -136,21 +136,27 @@
 <header style="flex: none; padding: 16px 20px 12px; display: flex; align-items: center; gap: 12px">
 <button onclick="{{ kembali }}" aria-label="Kembali" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #DDE8CC; display: grid; place-items: center; cursor: pointer; color: #16210F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
 <div style="flex: 1"><h1 style="margin: 0; font-size: 1.5rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">Aman diolah?</h1><div style="font-size: 0.875rem; color: #465240">{{ringkas}}</div></div>
-<div role="img" aria-label="Langkah 2 dari 2" style="display: flex; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 5px; background: #2A7420"></span><span style="width: 30px; height: 10px; border-radius: 5px; background: #2A7420"></span></div>
+<div role="img" aria-label="{{ langkahKe }}" style="display: flex; gap: 5px"><sc-for list="{{ titikLangkah }}" as="t"><span style="width: {{ t.lebar }}; height: 10px; border-radius: 5px; background: {{ t.warna }}"></span></sc-for></div>
 </header>
 <div tabindex="0" class="gulir gulir-cek" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 20px 16px; display: flex; flex-direction: column; gap: 10px">
 <div class="tanya-daftar" style="display: flex; flex-direction: column; gap: 3px">
 <sc-for list="{{ tanya }}" as="q">
-<div style="background: {{ q.latar }}; border-radius: {{ q.sudut }}; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-weight: 700; font-size: 1rem; line-height: 1.35">{{q.teks}}</div>
-<div role="group" aria-label="{{ q.teks }}" style="display: grid; grid-template-columns: {{ q.kolom }}; gap: 4px">
-<sc-for list="{{ q.pilihan }}" as="p"><button onclick="{{ p.pilih }}" aria-pressed="{{ p.aktif }}" style="min-height: 48px; padding: 0 4px; border: 0; border-radius: {{ p.bentuk }}; background: {{ p.latar }}; color: {{ p.warna }}; font: inherit; font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: {{ pegas }}">{{p.nama}}</button></sc-for>
-</div>
-<sc-if value="{{ q.awas }}"><div style="font-size: 0.875rem; font-weight: 700; color: {{ q.pesanWarna }}">{{q.pesan}}</div></sc-if>
-</div>
+<div class="tanya" style="background: {{ q.latar }}; border-radius: {{ q.sudut }}"><div class="tanya-teks"><b>{{q.teks}}</b><sc-if value="{{ q.awas }}"><small style="color: {{ q.pesanWarna }}">{{q.pesan}}</small></sc-if></div>
+<div role="group" aria-label="{{ q.teks }}" class="tanya-opsi"><sc-for list="{{ q.pilihan }}" as="p"><button onclick="{{ p.pilih }}" aria-pressed="{{ p.aktif }}" style="border-radius: {{ p.bentuk }}; background: {{ p.latar }}; color: {{ p.warna }}; transition: {{ pegas }}">{{p.nama}}</button></sc-for></div></div>
 </sc-for>
 </div>
-<h2 style="margin: 8px 0 0; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.01em">Tamannya butuh apa?</h2>
+</div>
+<div class="kaki" style="flex: none; padding: 12px 20px 22px"><button onclick="{{ lanjutAlat }}" disabled="{{ belumAman }}" style="width: 100%; min-height: 64px; border: 0; border-radius: 32px; background: {{ latarAlat }}; color: {{ warnaAlat }}; font: inherit; font-size: 1.125rem; font-weight: 800; cursor: pointer">{{teksAlat}}</button></div>
+</section></sc-if>
+
+<sc-if value="{{ isAlat }}"><section class="panel panel-alat">
+<header style="flex: none; padding: 16px 20px 12px; display: flex; align-items: center; gap: 12px">
+<button onclick="{{ kembali }}" aria-label="Kembali" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #DDE8CC; display: grid; place-items: center; cursor: pointer; color: #16210F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<div style="flex: 1"><h1 style="margin: 0; font-size: 1.5rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">Kebutuhan dan alat</h1><div style="font-size: 0.875rem; color: #465240">{{ringkas}}</div></div>
+<div role="img" aria-label="{{ langkahKe }}" style="display: flex; gap: 5px"><sc-for list="{{ titikLangkah }}" as="t"><span style="width: {{ t.lebar }}; height: 10px; border-radius: 5px; background: {{ t.warna }}"></span></sc-for></div>
+</header>
+<div tabindex="0" class="gulir gulir-alat" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 20px 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.01em">Tamannya butuh apa?</h2>
 <div style="display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.1fr) minmax(0, 1.25fr); gap: 4px"><sc-for list="{{ butuhList }}" as="p"><button onclick="{{ p.pilih }}" aria-pressed="{{ p.aktif }}" style="min-height: 50px; padding: 0 2px; border: 0; border-radius: {{ p.bentuk }}; background: {{ p.latar }}; color: {{ p.warna }}; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: {{ pegas }}">{{p.nama}}</button></sc-for></div>
 <h2 style="margin: 8px 0 0; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.01em">Alat yang tersedia</h2>
 <div style="display: flex; flex-direction: column; gap: 3px">
@@ -158,11 +164,14 @@
 <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; background: #FFFFFF; border-radius: {{ a.sudut }}; cursor: pointer; font-size: 1rem; font-weight: 600"><span>{{a.nama}}</span><input type="checkbox" role="switch" checked="{{ a.ada }}" onchange="{{ a.ubah }}" style="appearance: none; -webkit-appearance: none; flex: none; width: 58px; height: 34px; margin: 0; border-radius: 17px; background: {{ a.sakelar }}; cursor: pointer"></label>
 </sc-for>
 </div>
+<sc-for list="{{ tanyaTanah }}" as="q">
+<div class="tanya" style="background: {{ q.latar }}; border-radius: {{ q.sudut }}"><div class="tanya-teks"><b>{{q.teks}}</b><sc-if value="{{ q.awas }}"><small style="color: {{ q.pesanWarna }}">{{q.pesan}}</small></sc-if></div>
+<div role="group" aria-label="{{ q.teks }}" class="tanya-opsi"><sc-for list="{{ q.pilihan }}" as="p"><button onclick="{{ p.pilih }}" aria-pressed="{{ p.aktif }}" style="border-radius: {{ p.bentuk }}; background: {{ p.latar }}; color: {{ p.warna }}; transition: {{ pegas }}">{{p.nama}}</button></sc-for></div></div>
+</sc-for>
 </div>
 <div class="kaki" style="flex: none; padding: 12px 20px 22px"><button onclick="{{ keHasil }}" disabled="{{ belumLengkap }}" style="width: 100%; min-height: 64px; border: 0; border-radius: 32px; background: {{ latarHasil }}; color: {{ warnaHasil }}; font: inherit; font-size: 1.125rem; font-weight: 800; cursor: pointer">{{teksHasil}}</button></div>
 </section></sc-if>
 
-<sc-if value="{{ isTunggu }}"><section class="panel panel-hasil"><div class="tunggu"><img src="gambar/komodo.svg" width="220" height="194" alt=""><h2>Hasilnya muncul di sini</h2><p>{{tungguTeks}}</p></div></section></sc-if>
 <sc-if value="{{ isHasil }}"><section class="panel panel-hasil">
 <header style="flex: none; padding: 16px 20px 12px; display: flex; align-items: center; gap: 12px">
 <button onclick="{{ kembali }}" aria-label="Kembali" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #DDE8CC; display: grid; place-items: center; cursor: pointer; color: #16210F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
@@ -192,9 +201,7 @@
 <div style="font-size: 0.8125rem; color: #465240">TPA hanya pembanding, bukan saran aplikasi.</div>
 </section>
 
-<sc-if value="{{ adaTanda }}">
-<section style="background: #FBE6AE; border-radius: 28px 28px 28px 10px; padding: 14px 18px; font-size: 0.9375rem; line-height: 1.45"><h2 style="margin: 0 0 2px; font-size: 1rem; font-weight: 800; color: #5B3E00">Perlu uji logam berat (R4)</h2>{{tandaTeks}} Uji dulu sebelum produknya dibagikan.</section>
-</sc-if>
+<sc-for list="{{ tandaList }}" as="t"><section style="background: #FBE6AE; border-radius: 28px 28px 28px 10px; padding: 14px 18px; font-size: 0.9375rem; line-height: 1.45"><h2 style="margin: 0 0 2px; font-size: 1rem; font-weight: 800; color: #5B3E00">{{t.judul}} ({{t.kode}})</h2>{{t.teks}}</section></sc-for>
 
 <sc-if value="{{ adaCoret }}">
 <section style="background: #FDE3D2; border-radius: 10px 28px 28px 28px; padding: 12px 18px; display: flex; flex-direction: column; gap: 2px">
@@ -225,6 +232,7 @@
 </div></div>
 <div class="kaki" style="flex: none; padding: 12px 20px 22px"><button onclick="{{ simpan }}" disabled="{{ takSimpan }}" style="width: 100%; min-height: 64px; border: 0; border-radius: 32px; background: {{ latarSimpan }}; color: {{ warnaSimpan }}; font: inherit; font-size: 1.125rem; font-weight: 800; cursor: pointer">{{teksSimpan}}</button></div>
 </section></sc-if>
+<sc-if value="{{ isRingkas }}"><aside class="ringkas" aria-label="Ringkasan"><h2>Ringkasan</h2><ol><sc-for list="{{ tahapan }}" as="t"><li><button onclick="{{ t.buka }}" disabled="{{ t.mati }}" aria-current="{{ t.aktif }}" style="background: {{ t.latar }}"><span class="ringkas-no" style="background: {{ t.bulat }}; color: {{ t.angka }}">{{t.no}}</span><span><b>{{t.nama}}</b><small>{{t.ket}}</small></span></button></li></sc-for></ol></aside></sc-if>
 </div></sc-if>
 
 <sc-if value="{{ isStat }}">

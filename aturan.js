@@ -53,39 +53,53 @@
 
   const nilai = (sk, w) => sk.reduce((a, x, i) => a + x * w[i], 0) * 20;
   const terbaik = (tabel, jalur, w) => jalur.reduce((a, j) => (nilai(tabel[j], w) > nilai(tabel[a], w) ? j : a), jalur[0]);
+  const ingat = new Map();
   const menang = (bahan, butuh, jalur) => {
+    const kunci = [bahan, butuh, ...jalur].join();
+    if (ingat.has(kunci)) return ingat.get(kunci);
     const n = Object.fromEntries(jalur.map((j) => [j, 0])), r = Object.fromEntries(jalur.map((j) => [j, rentang(bahan, butuh, j)]));
     PUTARAN.forEach((p) => { n[terbaik(Object.fromEntries(jalur.map((j) => [j, skor(r[j], p.acak[SEMUA.indexOf(j)])])), jalur, p.bobot)] += 1; });
+    ingat.set(kunci, n);
     return n;
   };
 
   // Jawaban keamanan: 'ya', 'tidak', atau 'tt' (tidak tahu)
-  const PERTANYAAN = ['asal', 'campur', 'sakit', 'jalan', 'tanah'];
+  const PERTANYAAN = ['asal', 'campur', 'kimia', 'sakit', 'bercak', 'jalan', 'tanah'];
+  // Hanya yang berpengaruh yang ditanyakan: bercak untuk daun dan rumput, tanah kalau ada alat pirolisis
+  const ditanya = (d) => PERTANYAAN.filter((k) => (k === 'bercak' ? !kayuKah(d.bahan) : k === 'tanah' ? !!d.pirolisis : true));
 
   function putuskan(d) {
     const kayu = d.bahan === 'ranting' || d.bahan === 'cabang';
-    const belum = PERTANYAAN.filter((k) => !['ya', 'tidak', 'tt'].includes(d[k]));
-    if (!BUTUH[d.butuh]) belum.push('butuh');
-    if (belum.length) return { status: 'belum', belum };
+    const kosong = (daftar) => daftar.filter((k) => !['ya', 'tidak', 'tt'].includes(d[k])), perlu = ditanya(d);
+    const belumAman = kosong(perlu.filter((k) => k !== 'tanah'));
+    if (belumAman.length) return { status: 'belum', belum: [...kosong(perlu), ...(BUTUH[d.butuh] ? [] : ['butuh'])] };
 
     // Tahap 1: keamanan. Satu saja gagal, bahan ditahan dan skor tidak dihitung.
     const sebab = [];
     if (d.asal !== 'ya') sebab.push({ kode: 'R1', teks: 'Asal bahan tidak diketahui.', langkah: 'Telusuri dan catat asal bahannya' });
-    if (d.campur === 'ya') sebab.push({ kode: 'R2', teks: 'Bahan tercampur sampah, oli, atau bahan kimia.', langkah: 'Lapor ke pengawas sebelum bahan dipilah' });
-    if (d.campur === 'tt') sebab.push({ kode: 'R10', teks: 'Belum pasti apakah bahan tercampur sampah atau bahan kimia.', langkah: 'Periksa isi tumpukan, lalu cek ulang' });
-    if (d.sakit === 'ya') sebab.push({ kode: 'R3', teks: 'Ada gejala penyakit atau hama.', langkah: 'Jauhkan dari tanaman sehat dan minta pemeriksaan' });
+    if (d.campur === 'ya') sebab.push({ kode: 'R2', teks: 'Bahan tercampur sampah.', langkah: 'Pilah sampahnya sampai bersih, lalu cek ulang' });
+    if (d.kimia === 'ya') sebab.push({ kode: 'R2', teks: 'Bahan terkena oli, bahan kimia, atau racun rumput.', langkah: 'Jangan diolah. Pisahkan dan lapor ke pengawas' });
+    if (d.campur === 'tt') sebab.push({ kode: 'R10', teks: 'Belum pasti apakah bahan tercampur sampah.', langkah: 'Periksa isi tumpukan, lalu cek ulang' });
+    if (d.kimia === 'tt') sebab.push({ kode: 'R10', teks: 'Belum pasti apakah bahan terkena oli, bahan kimia, atau racun rumput.', langkah: 'Tanyakan ke petugas yang merawat taman itu, lalu cek ulang' });
+    if (d.sakit === 'ya') sebab.push({ kode: 'R3', teks: 'Tanamannya sakit, busuk, atau diserang hama.', langkah: 'Jauhkan dari tanaman sehat dan minta pemeriksaan' });
     if (d.sakit === 'tt') sebab.push({ kode: 'R10', teks: 'Belum pasti apakah bahan membawa penyakit atau hama.', langkah: 'Minta bantuan memeriksa gejala tanaman, lalu cek ulang' });
     if (sebab.length) return { status: 'ditahan', sebab, coret: [], tanda: [] };
+    const belumOlah = [...kosong(perlu), ...(BUTUH[d.butuh] ? [] : ['butuh'])];
+    if (belumOlah.length) return { status: 'belum', aman: true, belum: belumOlah };
 
     // Tahap 2: kelayakan teknis. Jalur yang tidak cocok dikeluarkan.
     const coret = [];
     if (!d.komposter) coret.push({ jalur: 'kompos', kode: 'R7', sebab: 'tidak ada tempat pengomposan' });
     else if (kayu && !d.pencacah) coret.push({ jalur: 'kompos', kode: 'R8', sebab: 'kayu perlu dicacah dulu' });
     if (kayu && !d.pencacah) coret.push({ jalur: 'mulsa', kode: 'R8', sebab: 'kayu perlu dicacah dulu' });
+    const bercak = !kayu && d.bercak !== 'tidak';
+    if (bercak) coret.push({ jalur: 'mulsa', kode: 'R12', sebab: 'bercaknya bisa menular kalau ditebar' });
     if (!d.pirolisis) coret.push({ jalur: 'biochar', kode: 'R6', sebab: 'tidak ada alat pirolisis' });
     else if (d.tanah !== 'tidak') coret.push({ jalur: 'biochar', kode: 'R5', sebab: d.tanah === 'tt' ? 'kebersihan dari tanah belum pasti' : 'terlalu banyak tanah atau pasir' });
     const layak = Object.keys(JALUR).filter((j) => !coret.some((c) => c.jalur === j));
-    const tanda = d.jalan !== 'tidak' ? [{ kode: 'R4', teks: d.jalan === 'tt' ? 'Lokasinya belum pasti jauh dari jalan raya.' : 'Bahan berasal dari tepi jalan.' }] : [];
+    const tanda = [];
+    if (d.jalan !== 'tidak') tanda.push({ kode: 'R4', judul: 'Perlu uji logam berat', teks: `${d.jalan === 'tt' ? 'Jaraknya dari jalan ramai belum pasti.' : 'Bahan diambil kurang dari 10 meter dari jalan ramai.'} Uji dulu sebelum hasilnya dibagikan.` });
+    if (bercak && layak.includes('kompos')) tanda.push({ kode: 'R12', judul: 'Kalau jadi kompos, harus panas', teks: 'Bahannya berbercak. Tumpukannya perlu mencapai 55°C selama minimal 3 hari.' });
     if (!layak.length) return { status: 'tanpa-jalur', sebab: [{ kode: 'R9', teks: 'Alat yang tersedia belum bisa mengolah bahan ini.' }], coret, tanda };
 
     // Tahap 3: pemeringkatan dengan bobot setara, lalu uji kestabilan 1.000 putaran
@@ -99,6 +113,6 @@
     return { status: 'lolos', pilihan, stabil, persen, setara, peringkat, layak, coret, tanda };
   }
 
-  const api = { JALUR, KRITERIA, BUTUH, COCOK, TPA, RATA, PUTARAN, PERTANYAAN, tengah, nilai, terbaik, menang, putuskan };
+  const api = { JALUR, KRITERIA, BUTUH, COCOK, TPA, RATA, PUTARAN, PERTANYAAN, ditanya, tengah, nilai, terbaik, menang, putuskan };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else akar.SERA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

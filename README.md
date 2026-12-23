@@ -36,7 +36,9 @@ SERA-KALTIM memisahkan keduanya. Bahan yang gagal pemeriksaan keamanan langsung 
 
 ### Laptop dan tablet
 
-<img src="docs/13-laptop.png" alt="Tampilan laptop: isian bahan, pertanyaan keamanan, dan hasil berdampingan dalam satu halaman" width="100%">
+<img src="docs/13-laptop.png" alt="Hasil di laptop dengan ringkasan langkah di sisi kanan" width="100%">
+
+<img src="docs/16-laptop-cek.png" alt="Pertanyaan keamanan di laptop, satu baris untuk tiap pertanyaan" width="100%">
 
 | Riwayat di laptop | Tablet berdiri |
 | :---: | :---: |
@@ -51,7 +53,8 @@ Lokasi dan catatan pada gambar adalah data contoh.
 - **Peta Samarinda dan koordinat**: asal bahan ditandai di peta atau lewat GPS, lalu semua catatan terlihat di satu peta sebaran.
 - **Paspor residu**: setiap tumpukan punya kode QR berisi asal, jawaban keamanan, dan alasan keputusannya. Bisa dibuka di HP lain tanpa server.
 - **Takaran lapangan**: kg, ton, karung, atau pikap, dengan perkiraan berat otomatis.
-- **Tiga ukuran layar**: satu kolom di HP, dua kolom di tablet, dan isian yang berdampingan dengan hasil di laptop.
+- **Tiga ukuran layar**: satu kolom di HP, dua kolom di tablet, dan satu langkah dengan ringkasan di sisi kanan untuk laptop.
+- **Pertanyaan seperlunya**: empat untuk ranting dan cabang, lima untuk daun dan rumput, dan semua jawaban amannya "Tidak". Bahan yang sudah pasti ditahan langsung mendapat hasil tanpa mengisi sisanya.
 - **Cek ulang**: bahan yang ditahan bisa diperiksa lagi setelah dibersihkan. Catatan lama tetap tersimpan dan saling terhubung.
 - **Kelola catatan**: ubah, hapus, tandai tahap pengerjaan, cari, dan saring menurut bahan, status, atau waktu.
 - **Simpan otomatis**: isian yang belum selesai tidak hilang saat aplikasi tertutup.
@@ -80,15 +83,16 @@ flowchart LR
 | Kode | Kondisi | Keputusan |
 | --- | --- | --- |
 | R1 | Asal bahan tidak diketahui | Ditahan |
-| R2 | Tercampur sampah, oli, atau bahan kimia | Ditahan |
-| R3 | Ada gejala penyakit atau hama | Ditahan |
-| R4 | Berasal dari tepi jalan | Lanjut, dengan tanda uji logam berat |
+| R2 | Tercampur sampah, atau terkena oli, bahan kimia, atau racun rumput | Ditahan |
+| R3 | Tanamannya mati, busuk, atau sakit | Ditahan |
+| R4 | Diambil kurang dari 10 meter dari jalan ramai | Lanjut, dengan tanda uji logam berat |
 | R5 | Banyak tanah atau pasir menempel | Biochar dicoret |
 | R6 | Tidak ada alat pirolisis | Biochar dicoret |
 | R7 | Tidak ada tempat pengomposan | Kompos dicoret |
 | R8 | Ranting atau cabang tanpa mesin pencacah | Kompos dan mulsa dicoret |
 | R9 | Tidak ada pilihan yang tersisa | Ditahan |
 | R10 | Jawaban "Tidak tahu" pada R2 atau R3 | Ditahan |
+| R12 | Daun atau rumput banyak bercak atau jamur | Mulsa dicoret, dan kompos wajib panas |
 
 R11, untuk produk yang gagal uji mutu, menyusul karena memerlukan hasil laboratorium.
 
@@ -109,6 +113,16 @@ TPA hanya pembanding. Biayanya dianggap paling baik, dan emisinya sekitar 400 kg
 ### Kapan dua pilihan disebut hampir setara
 
 Tandanya muncul kalau selisih skor kurang dari 5 poin atau kestabilannya di bawah 65%. Batas ini berasal dari pembandingan internal: 48 kasus dihitung ulang dengan metode WPM, TOPSIS, dan min-max. Semua kasus yang pemenangnya berbeda mempunyai kestabilan paling tinggi 64%. Batasnya belum diuji dengan keputusan petugas di lapangan.
+
+### Dasar pertanyaan keamanan
+
+| Pertanyaan | Dasar |
+| --- | --- |
+| Racun rumput | [North Carolina Department of Agriculture](https://ncagr.gov/divisions/structural-pest-control-and-pesticides/pesticide/enforcement-trends/herbicide-carryover-in-manure-pdf/open): sebagian herbisida tetap aktif setelah dikomposkan. Batas tiga kali pangkas mengikuti [Iowa State University](https://yardandgarden.extension.iastate.edu/how-to/using-mulch-garden) |
+| Jarak 10 meter dari jalan ramai | [Penelitian tanah pertanian tepi jalan di Thailand](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6427218/). Yang diukur tanah, bukan daun, jadi ini batas awal |
+| Bercak daun dan penyakit | [University of Florida](https://sfyl.ifas.ufl.edu/sarasota/natural-resources/waste-reduction/composting/what-is-composting/what-can-be-composted/problem-materials): panas tiga hari membunuh sebagian besar penyakit, bukan semuanya |
+
+Kata-kata pertanyaannya belum dicoba ke petugas taman.
 
 ### Dasar cara mengolah
 
@@ -143,12 +157,12 @@ Isi karung 0,1 m3 dan bak pikap 1,5 m3 adalah asumsi tim. Angkanya perlu dicek d
 
 ## Pengujian
 
-- 10 skenario keputusan sesuai dengan hasil yang diharapkan.
-- 46.656 kombinasi masukan diperiksa, tanpa pelanggaran aturan.
+- 13 skenario keputusan sesuai dengan hasil yang diharapkan.
+- 419.904 kombinasi masukan diperiksa, tanpa pelanggaran aturan.
 - Resep campuran dicocokkan dengan contoh hitungan Cornell, dan langkah kerja diperiksa untuk semua olahan, bahan, dan kondisi.
 - Pengujian ini memeriksa aturan aplikasi, bukan mutu produk atau kinerja di lapangan.
 
-![Halaman uji yang menunjukkan 10 dari 10 skenario sesuai](docs/8-halaman-uji.png)
+![Halaman uji yang menunjukkan 13 dari 13 skenario sesuai](docs/8-halaman-uji.png)
 
 ## Teknologi
 

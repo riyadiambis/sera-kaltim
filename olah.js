@@ -62,7 +62,7 @@
 
   const cekSelesai = (jalur, aturan) => [
     ...({
-      kompos: ['Warnanya kehitaman', 'Baunya seperti tanah', 'Sudah tidak panas'],
+      kompos: [...((aturan || []).includes('R12') ? ['Pernah panas 55°C atau lebih selama 3 hari'] : []), 'Warnanya kehitaman', 'Baunya seperti tanah', 'Sudah tidak panas'],
       mulsa: ['Tebalnya sesuai langkah kerja', 'Tidak menempel di batang pohon'],
       biochar: ['Sudah dingin, tidak ada bara', 'Hasil uji mutunya lolos']
     }[jalur] || []),
