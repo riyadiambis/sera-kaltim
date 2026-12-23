@@ -27,6 +27,8 @@ lapor(S.PUTARAN.length === 1000 && S.PUTARAN.every((p) => Math.abs(p.bobot.reduc
 lapor(S.putuskan({ ...U.aman, sakit: null }).status === 'belum', 'Pertanyaan kosong tidak menghasilkan rekomendasi');
 lapor(S.putuskan({ ...U.aman, butuh: null }).status === 'belum', 'Kebutuhan taman yang kosong tidak menghasilkan rekomendasi');
 const L = require('../lapangan.js');
+lapor(L.geser(1.2, 'kg', 1) === 2 && L.geser('', 'kg', 1) === 1 && L.geser(10, 'kg', 1) === 15 && L.geser(10, 'kg', -1) === 9 && L.geser(100, 'kg', 1) === 110 && L.geser(100, 'kg', -1) === 95 && L.geser(0.5, 'ton', 1) === 0.6 && L.geser(1, 'karung', -1) === 1, 'Tombol tambah dan kurang melompat sesuai besarnya berat');
+lapor(L.namaTempat({ address: { road: 'Jalan Pahlawan', village: 'Dadi Mulya' } }) === 'Jl. Pahlawan, Dadi Mulya' && L.namaTempat(null) === '' && L.namaTempat({ address: { road: 5 } }) === '', 'Nama jalan disusun dari jawaban peta');
 lapor(L.keKg(10, 'karung', 'ranting') === 75 && L.keKg(1.5, 'ton', 'daun') === 1500 && L.keKg('', 'kg', 'daun') === 0 && L.keKg(-3, 'kg', 'daun') === 0, 'Takaran diubah ke kg dengan benar, isian kosong dan minus menjadi 0');
 lapor(L.TAMAN.every((t) => L.diSamarinda(t.titik)) && L.terdekat([-0.4968, 117.1441]).nama === 'Taman Samarendah', 'Semua titik acuan berada di Samarinda');
 process.exit(gagal ? 1 : 0);

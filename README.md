@@ -136,7 +136,7 @@ node tests/uji.js             # jalankan pengujian
 
 - Catatan hanya tersimpan di browser masing-masing dan tidak dikirim ke server.
 - Belum ada login. Siapa pun yang memegang perangkatnya bisa membaca dan menghapus riwayat.
-- Tidak ada skrip, font, atau pelacak dari situs lain. Gambar peta diambil dari OpenStreetMap, jadi bagian peta yang belum pernah dibuka memerlukan internet.
+- Tidak ada skrip, font, atau pelacak dari situs lain. Gambar peta dan nama jalan diambil dari OpenStreetMap, dan titik yang dipilih dikirim ke layanan Nominatim untuk mencari nama jalannya. Karena itu, bagian peta yang belum pernah dibuka memerlukan internet.
 - Lokasi HP hanya dibaca saat tombol Lokasi saya ditekan. Koordinat ikut tersimpan di dalam kode QR, jadi siapa pun yang memindainya bisa melihat asal bahan.
 - Isi kode QR tidak ditandatangani. Paspor memudahkan penelusuran, tetapi belum membuktikan keaslian catatan.
 - Hasilnya berarti lolos penyaringan awal, bukan jaminan bahwa bahan aman.

@@ -70,8 +70,8 @@ button.kuning { background: #F6CB62; color: #2E2000; }
 .atas-peta .bulat { background: #FFFFFF; pointer-events: auto; }
 .gps { position: absolute; top: 76px; left: 20px; z-index: 600; min-height: 48px; padding: 0 16px; border-radius: 24px; background: #1F5A17; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
 .lembar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 600; background: #EFF4E3; border-radius: 34px 34px 0 0; padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 12px; }
-[data-peta="pilih"] { bottom: 200px; }
-.penuh:has([data-peta="pilih"]) .bidik { top: calc((100% - 200px) / 2); }
+[data-peta="pilih"] { bottom: 212px; }
+.penuh:has([data-peta="pilih"]) .bidik { top: calc((100% - 212px) / 2); }
 .geser { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
 .geser button { flex: none; min-height: 48px; border-radius: 24px; padding: 0 16px; font-size: 15px; font-weight: 700; }
 .judul-peta { position: absolute; top: 16px; left: 20px; right: 20px; z-index: 600; background: #FFFFFF; border-radius: 28px 28px 28px 10px; padding: 12px 18px 14px; font-size: 14px; color: #33402C; }
@@ -122,3 +122,9 @@ button.kuning { background: #F6CB62; color: #2E2000; }
   .paspor-kepala { border-bottom: 1px solid #16210F; }
 }
 @media (min-height: 700px) { .kenalan-gambar { margin-bottom: -58px; } }
+.kartu-lokasi label { border-radius: 16px; }
+.kartu-lokasi input:focus-visible, label > input[type=number]:focus-visible { outline: none; }
+.kartu-lokasi label:focus-within, label:has(> input[type=number]):focus-within { outline: 3px solid #16210F; outline-offset: 2px; border-radius: 12px; }
+.nama-titik > * { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nama-titik div { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+.nama-titik small { font-size: 14px; color: #465240; }
