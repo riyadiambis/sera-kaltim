@@ -1,5 +1,5 @@
 // Ambil versi terbaru dulu. Simpanan hanya dipakai saat tidak ada internet.
-const SIMPANAN = 'sera-kaltim-v8';
+const SIMPANAN = 'sera-kaltim-v9';
 const UBIN = 'sera-kaltim-ubin', MAKS_UBIN = 300;
 const BERKAS = ['./', 'index.html', 'gaya.css', 'aturan.js', 'tampilan.js', 'app.js', 'lapangan.js', 'olah.js', 'malam.js', 'foto.js', 'laporan.js', 'kirim.js', 'paspor.js', 'peta.js', 'pustaka/leaflet.js', 'pustaka/leaflet.css', 'pustaka/qrcode.js', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png', 'gambar/pesut-1.webp', 'gambar/komodo.svg', 'gambar/bekantan.svg', 'gambar/cenderawasih.svg', 'skenario.js', 'halaman-uji.js', 'uji.html', 'qr.png', 'font/jakarta.woff2', 'font/font.css'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(SIMPANAN).then((c) => c.addAll(BERKAS))); });

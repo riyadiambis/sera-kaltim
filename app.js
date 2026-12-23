@@ -278,7 +278,7 @@
     const baru = { screen: 'bahan', ...KOSONG };
 
     return {
-      isBeranda: beranda && !S.kenalan, isBahan: S.screen === 'bahan', isCek: S.screen === 'cek', isAlat: S.screen === 'alat', isHasil: S.screen === 'hasil', isKerja: kerja(), isRingkas: L && kerja(), isPojok: L && !S.kenalan && !beranda && !stat, tahapan,
+      isBeranda: beranda && !S.kenalan, isBahan: S.screen === 'bahan', isCek: S.screen === 'cek', isAlat: S.screen === 'alat', isHasil: S.screen === 'hasil', isKerja: kerja(), isRingkas: L && kerja(), isPojok: L && !S.kenalan, tahapan,
       titikLangkah: [0, 1, 2].map((i) => ({ lebar: i === ke ? '30px' : '10px', warna: i <= ke ? HIJAU : '#BBD0A4' })), langkahKe: `Langkah ${ke + 1} dari 3`, isSamping: L && !(beranda && S.kenalan),
       sampingList: L ? menuSamping() : [], contoh, isStat: stat, isRiwayat: S.screen === 'riwayat', isRinci: S.screen === 'rinci' || S.screen === 'paspor', isLokasi: S.screen === 'lokasi', isPeta: petaS, isBantuan: S.screen === 'bantuan', kembali, isLaporan: S.screen === 'laporan', isAkun: S.screen === 'akun', keLaporan: set({ screen: 'laporan' }), keAkun: set({ screen: 'akun' }), adaServer: KIRIM.ada, gantiTema: () => { MALAM.ganti(); gambarUlang(); }, temaTeks: MALAM.gelap ? 'Mode terang' : 'Mode malam', temaGambar: MALAM.gelap ? 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19' : 'M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z',
       statusKirim: statusKirim(), ...dataLaporan(), ...dataAkun(), adaNav: !L && ((beranda && !S.kenalan) || stat || petaS),
