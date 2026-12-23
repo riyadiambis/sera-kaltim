@@ -142,9 +142,9 @@
     ['Menang di 83% simulasi', 'Pilihan itu tetap terbaik di 830 dari 1.000 hitungan dengan angka yang diubah-ubah.'], ['R1 sampai R10', 'Nomor aturan yang dipakai, supaya alasannya bisa dicek.']
   ].map(([k, v]) => ({ k, v }));
   const LANGKAH_KENAL = [
-    { judul: 'Catat bahannya', isi: 'Pilih jenisnya, tandai tempatnya di peta, lalu isi takarannya. Boleh pakai karung atau pikap.' },
-    { judul: 'Jawab yang kamu lihat', isi: 'Kalau ragu, pilih Tidak tahu. Bahan yang berisiko akan ditahan dulu.' },
-    { judul: 'Tempel paspornya', isi: 'Setiap catatan punya kode QR. Tempel di tumpukan, supaya siapa pun bisa mengecek asalnya.' }
+    { judul: 'Catat bahannya', isi: 'Pilih jenisnya, tandai tempatnya di peta, lalu isi takarannya. Boleh pakai karung atau pikap.', gambar: 'gambar/pesut-1.webp', alt: 'Pesut Mahakam membawa keranjang berisi daun dan ranting' },
+    { judul: 'Jawab yang kamu lihat', isi: 'Kalau ragu, pilih Tidak tahu. Bahan yang berisiko akan ditahan dulu.', gambar: 'gambar/pesut-2.webp', alt: 'Pesut memeriksa daun berbercak dengan kaca pembesar' },
+    { judul: 'Tempel paspornya', isi: 'Setiap catatan punya kode QR. Tempel di tumpukan, supaya siapa pun bisa mengecek asalnya.', gambar: 'gambar/pesut-3.webp', alt: 'Pesut menempelkan label berkode QR pada tumpukan ranting' }
   ];
   const tutupKenalan = () => { try { localStorage.setItem(KENAL, '1'); } catch { /* tidak apa-apa */ } ubah({ kenalan: 0 }); };
   const jaring = (sk) => [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([x, y], i) => `${(100 + x * sk[i] * 14).toFixed(1)},${(84 + y * sk[i] * 14).toFixed(1)}`).join(' ');
