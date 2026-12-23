@@ -4,11 +4,11 @@
 
 [![Uji aturan](https://github.com/riyadiambis/sera-kaltim/actions/workflows/uji.yml/badge.svg)](https://github.com/riyadiambis/sera-kaltim/actions/workflows/uji.yml)
 
-Aplikasi web untuk membantu petugas taman di Samarinda menentukan nasib daun, rumput, ranting, dan cabang hasil pemangkasan. Aplikasi memeriksa keamanan bahan lebih dulu, lalu membandingkan tiga pilihan olahan: kompos, mulsa, dan biochar.
+Aplikasi web untuk HP, tablet, dan laptop yang membantu petugas taman di Samarinda menentukan nasib daun, rumput, ranting, dan cabang hasil pemangkasan. Aplikasi memeriksa keamanan bahan lebih dulu, lalu membandingkan tiga pilihan olahan: kompos, mulsa, dan biochar.
 
 **[Coba aplikasinya](https://riyadiambis.github.io/sera-kaltim/)** · [Lihat hasil uji aturan](https://riyadiambis.github.io/sera-kaltim/uji.html)
 
-> **In English:** a mobile web decision-support prototype for urban green waste in Samarinda, Indonesia. Fixed safety rules screen each batch first. Only batches that pass are ranked between compost, mulch, and biochar with multi-criteria analysis and a 1,000-run sensitivity test. Every batch gets a map location and a QR passport that opens its full decision trail on any phone, with no server. Built with plain JavaScript, no runtime dependencies.
+> **In English:** a responsive web decision-support prototype (phone, tablet, laptop) for urban green waste in Samarinda, Indonesia. Fixed safety rules screen each batch first. Only batches that pass are ranked between compost, mulch, and biochar with multi-criteria analysis and a 1,000-run sensitivity test. Every batch gets a map location and a QR passport that opens its full decision trail on any phone, with no server. Built with plain JavaScript, no runtime dependencies.
 
 Status: purwarupa. Skor berasal dari literatur dan belum dikalibrasi dengan data lapangan Samarinda.
 
@@ -34,6 +34,16 @@ SERA-KALTIM memisahkan keduanya. Bahan yang gagal pemeriksaan keamanan langsung 
 
 <img src="docs/12-hewan.png" alt="Empat layar perkenalan: pesut Mahakam, komodo, bekantan, dan cenderawasih" width="100%">
 
+### Laptop dan tablet
+
+<img src="docs/13-laptop.png" alt="Tampilan laptop: isian bahan, pertanyaan keamanan, dan hasil berdampingan dalam satu halaman" width="100%">
+
+| Riwayat di laptop | Tablet berdiri |
+| :---: | :---: |
+| <img src="docs/14-riwayat.png" alt="Riwayat di laptop dengan pencarian dan saringan" width="100%"> | <img src="docs/15-tablet.png" alt="Beranda dua kolom di tablet" width="100%"> |
+
+Susunan layar mengikuti ruang yang tersedia, bukan jenis perangkatnya. Fitur dan aturannya sama di semua ukuran.
+
 Lokasi dan catatan pada gambar adalah data contoh.
 
 ## Fitur
@@ -41,6 +51,9 @@ Lokasi dan catatan pada gambar adalah data contoh.
 - **Peta Samarinda dan koordinat**: asal bahan ditandai di peta atau lewat GPS, lalu semua catatan terlihat di satu peta sebaran.
 - **Paspor residu**: setiap tumpukan punya kode QR berisi asal, jawaban keamanan, dan alasan keputusannya. Bisa dibuka di HP lain tanpa server.
 - **Takaran lapangan**: kg, ton, karung, atau pikap, dengan perkiraan berat otomatis.
+- **Tiga ukuran layar**: satu kolom di HP, dua kolom di tablet, dan isian yang berdampingan dengan hasil di laptop.
+- **Cek ulang**: bahan yang ditahan bisa diperiksa lagi setelah dibersihkan. Catatan lama tetap tersimpan dan saling terhubung.
+- **Kelola catatan**: ubah, hapus, tandai tahap pengerjaan, cari, dan saring menurut bahan, status, atau waktu.
 - **Simpan otomatis**: isian yang belum selesai tidak hilang saat aplikasi tertutup.
 - **Penyaringan keamanan** dengan aturan tetap, sehingga setiap keputusan bisa diperiksa.
 - **Rekomendasi beserta alasannya**, termasuk pilihan yang dicoret dan langkah berikutnya.
@@ -139,6 +152,7 @@ node tests/uji.js             # jalankan pengujian
 - Catatan hanya tersimpan di browser masing-masing dan tidak dikirim ke server.
 - Belum ada login. Siapa pun yang memegang perangkatnya bisa membaca dan menghapus riwayat.
 - Tidak ada skrip, font, atau pelacak dari situs lain. Gambar peta dan nama jalan diambil dari OpenStreetMap, dan titik yang dipilih dikirim ke layanan Nominatim untuk mencari nama jalannya. Karena itu, bagian peta yang belum pernah dibuka memerlukan internet.
+- Nama petugas boleh dikosongkan. Kalau diisi, nama itu tersimpan di perangkat dan ikut di berkas CSV, tetapi tidak dimasukkan ke kode QR.
 - Lokasi HP hanya dibaca saat tombol Lokasi saya ditekan. Koordinat ikut tersimpan di dalam kode QR, jadi siapa pun yang memindainya bisa melihat asal bahan.
 - Isi kode QR tidak ditandatangani. Paspor memudahkan penelusuran, tetapi belum membuktikan keaslian catatan.
 - Hasilnya berarti lolos penyaringan awal, bukan jaminan bahwa bahan aman.

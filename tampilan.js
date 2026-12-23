@@ -19,7 +19,7 @@
         if (!a.value.includes('{{')) continue;
         const v = isi(s, a.value);
         if (a.name.startsWith('on')) { e.removeAttribute(a.name); e._aksi[a.name.slice(2)] = v; }
-        else if (a.name === 'checked' || a.name === 'disabled') { v ? e.setAttribute(a.name, '') : e.removeAttribute(a.name); }
+        else if (a.name === 'checked' || a.name === 'disabled' || a.name === 'selected') { v ? e.setAttribute(a.name, '') : e.removeAttribute(a.name); }
         else e.setAttribute(a.name, v == null ? '' : v);
       }
       buat(n, s, e);
@@ -50,6 +50,7 @@
       }
       o._aksi = n._aksi;
       cocokkan(o, n);
+      if (o.localName === 'select') { const p = [...o.options].findIndex((x) => x.hasAttribute('selected')); if (p >= 0 && o.selectedIndex !== p) o.selectedIndex = p; }
     });
     a.slice(b.length).forEach((x) => x.remove());
   }
