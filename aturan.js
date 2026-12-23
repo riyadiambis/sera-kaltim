@@ -89,17 +89,17 @@
 
     // Tahap 2: kelayakan teknis. Jalur yang tidak cocok dikeluarkan.
     const coret = [];
-    if (!d.komposter) coret.push({ jalur: 'kompos', kode: 'R7', sebab: 'tidak ada tempat pengomposan' });
+    if (!d.komposter) coret.push({ jalur: 'kompos', kode: 'R7', sebab: 'tidak ada tempat membuat kompos' });
     else if (kayu && !d.pencacah) coret.push({ jalur: 'kompos', kode: 'R8', sebab: 'kayu perlu dicacah dulu' });
     if (kayu && !d.pencacah) coret.push({ jalur: 'mulsa', kode: 'R8', sebab: 'kayu perlu dicacah dulu' });
     const bercak = !kayu && d.bercak !== 'tidak';
     if (bercak) coret.push({ jalur: 'mulsa', kode: 'R12', sebab: 'bercaknya bisa menular kalau ditebar' });
-    if (!d.pirolisis) coret.push({ jalur: 'biochar', kode: 'R6', sebab: 'tidak ada alat pirolisis' });
-    else if (d.tanah !== 'tidak') coret.push({ jalur: 'biochar', kode: 'R5', sebab: d.tanah === 'tt' ? 'kebersihan dari tanah belum pasti' : 'terlalu banyak tanah atau pasir' });
+    if (!d.pirolisis) coret.push({ jalur: 'biochar', kode: 'R6', sebab: 'tidak ada alat pembuat biochar' });
+    else if (d.tanah !== 'tidak') coret.push({ jalur: 'biochar', kode: 'R5', sebab: d.tanah === 'tt' ? 'belum pasti bersih dari tanah' : 'terlalu banyak tanah atau pasir' });
     const layak = Object.keys(JALUR).filter((j) => !coret.some((c) => c.jalur === j));
     const tanda = [];
-    if (d.jalan !== 'tidak') tanda.push({ kode: 'R4', judul: 'Perlu uji logam berat', teks: `${d.jalan === 'tt' ? 'Jaraknya dari jalan ramai belum pasti.' : 'Bahan diambil kurang dari 10 meter dari jalan ramai.'} Uji dulu sebelum hasilnya dibagikan.` });
-    if (bercak && layak.includes('kompos')) tanda.push({ kode: 'R12', judul: 'Kalau jadi kompos, harus panas', teks: 'Bahannya berbercak. Tumpukannya perlu mencapai 55°C selama minimal 3 hari.' });
+    if (d.jalan !== 'tidak') tanda.push({ kode: 'R4', judul: 'Perlu uji laboratorium', teks: `${d.jalan === 'tt' ? 'Jaraknya dari jalan ramai belum pasti, jadi mungkin tercemar asap kendaraan.' : 'Bahan dekat jalan ramai bisa tercemar asap kendaraan.'} Uji logam berat dulu sebelum hasilnya dibagikan.` });
+    if (bercak && layak.includes('kompos')) tanda.push({ kode: 'R12', judul: 'Kalau jadi kompos, harus panas', teks: 'Bahannya berbercak. Tumpukannya perlu mencapai 55°C selama minimal 3 hari supaya penyakitnya mati.' });
     if (!layak.length) return { status: 'tanpa-jalur', sebab: [{ kode: 'R9', teks: 'Alat yang tersedia belum bisa mengolah bahan ini.' }], coret, tanda };
 
     // Tahap 3: pemeringkatan dengan bobot setara, lalu uji kestabilan 1.000 putaran

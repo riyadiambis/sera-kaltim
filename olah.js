@@ -52,13 +52,13 @@
       ];
     }
     return [
-      basah ? 'Keringkan dulu. Bahan basah tidak boleh langsung diolah.' : 'Pastikan bahannya benar-benar kering.', 'Samakan ukuran bahan.', 'Olah di alat pirolisis, jangan dibakar di tempat terbuka.',
-      'Dinginkan sampai tidak ada bara.', 'Tahan hasilnya sampai lolos uji mutu.'
+      basah ? 'Keringkan dulu. Bahan basah tidak boleh langsung diolah.' : 'Pastikan bahannya benar-benar kering.', 'Samakan ukuran bahan.', 'Olah di alat pembuat biochar, jangan dibakar di tempat terbuka.',
+      'Dinginkan sampai tidak ada bara.', 'Simpan dulu hasilnya. Jangan dipakai sebelum lolos uji mutu.'
     ];
   }
 
   // Syarat yang harus beres sebelum bahan boleh masuk alat
-  const syarat = (jalur, kondisi) => (jalur === 'biochar' && kondisi === 'basah' ? 'Keringkan sampai kadar airnya di bawah 25%, karena bahan basah membuat gas metana lebih banyak.' : '');
+  const syarat = (jalur, kondisi) => (jalur === 'biochar' && kondisi === 'basah' ? 'Jemur sampai benar-benar kering (kadar air di bawah 25%). Bahan basah menghasilkan lebih banyak gas metana yang merusak udara.' : '');
 
   const cekSelesai = (jalur, aturan) => [
     ...({

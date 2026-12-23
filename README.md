@@ -69,11 +69,12 @@ Lokasi dan catatan pada gambar adalah data contoh.
 - **Kapasitas alat**: kalau kesanggupan alat per hari diisi, aplikasi menghitung lama pengerjaan. Saat dua pilihan hampir setara, yang lebih cepat selesai didahulukan.
 - **Laporan bulanan** siap cetak satu halaman, lengkap dengan rekap menurut olahan, bahan, dan lokasi, serta berat untuk jenis Kayu, Ranting, dan Daun di SIPSN.
 - **Foto bukti** sebelum dan sesudah diolah. Foto dikecilkan, dan data lokasi bawaan kamera dihapus.
+- **Kata sehari-hari**: halaman petugas memakai kata yang mudah. Istilah kajian dan nomor aturan hanya ada di catatan, Statistik, dan halaman uji.
 - **Mode malam** mengikuti pengaturan perangkat, dan bisa diganti kapan saja.
 - **Data terpusat (opsional)**: petugas mencatat tanpa internet, lalu catatan terkirim sendiri saat online. Pengawas melihat semua catatan dan menyetujuinya, admin mengelola akun. Fitur ini aktif setelah server dipasang.
 - **Cek akhir**: catatan baru bisa ditandai selesai setelah ciri hasilnya diperiksa. Bahan dari tepi jalan wajib lolos uji logam berat.
 - **Uji kestabilan** 1.000 putaran yang mengacak bobot dan skor bersamaan.
-- **Riwayat yang bisa ditelusuri** sampai jawaban, alat, dan aturan yang aktif, serta bisa diunduh sebagai CSV.
+- **Riwayat yang bisa ditelusuri** sampai jawaban, alat, dan aturan yang aktif, serta bisa diunduh sebagai tabel (CSV).
 - **Bisa dipakai tanpa internet** setelah pernah dibuka sekali.
 
 ## Cara kerja
@@ -96,7 +97,7 @@ flowchart LR
 | R3 | Tanamannya mati, busuk, atau sakit | Ditahan |
 | R4 | Diambil kurang dari 10 meter dari jalan ramai | Lanjut, dengan tanda uji logam berat |
 | R5 | Banyak tanah atau pasir menempel | Biochar dicoret |
-| R6 | Tidak ada alat pirolisis | Biochar dicoret |
+| R6 | Tidak ada alat pembuat biochar (pirolisis) | Biochar dicoret |
 | R7 | Tidak ada tempat pengomposan | Kompos dicoret |
 | R8 | Ranting atau cabang tanpa mesin pencacah | Kompos dan mulsa dicoret |
 | R9 | Tidak ada pilihan yang tersisa | Ditahan |

@@ -109,7 +109,7 @@
     kimia: { teks: 'Kena oli, bahan kimia, atau racun rumput?', bantu: { rumput: 'Racun rumput dihitung kalau belum 3 kali dipangkas sejak disemprot.' }, tahan: ['ya', 'tt'], pesan: { ya: 'Bahan akan ditahan.', tt: 'Ditahan dulu sampai jelas.' } },
     sakit: { teks: 'Tanamannya mati, busuk, atau sakit?', kayu: 'Pohonnya mati, busuk akar, atau ditebang karena sakit?', tahan: ['ya', 'tt'], pesan: { ya: 'Bahan akan ditahan.', tt: 'Ditahan dulu sampai jelas.' } },
     bercak: { teks: 'Banyak bercak atau jamur di daunnya?', tahan: [], pesan: { ya: 'Masih bisa jadi kompos, asal tumpukannya panas.', tt: 'Dianggap berbercak supaya aman.' } },
-    jalan: { teks: 'Kurang dari 10 meter dari jalan ramai?', tahan: [], pesan: { ya: 'Lanjut, tapi perlu uji logam berat.', tt: 'Lanjut, tapi perlu uji logam berat.' } },
+    jalan: { teks: 'Kurang dari 10 meter dari jalan ramai?', tahan: [], pesan: { ya: 'Lanjut, tapi nanti perlu uji laboratorium.', tt: 'Lanjut, tapi nanti perlu uji laboratorium.' } },
     tanah: { teks: 'Banyak tanah atau pasir menempel?', tahan: [], pesan: { ya: 'Tidak bisa dijadikan biochar.', tt: 'Tidak bisa dijadikan biochar.' } }
   };
   const teksTanya = (k, bahan) => ((bahan === 'ranting' || bahan === 'cabang') && TANYA[k].kayu) || TANYA[k].teks;
@@ -122,7 +122,7 @@
   const waktuTeks = (w) => (w ? new Date(w).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : KOSONG_TEKS);
   const barisRiwayat = (log) => log.map((r, i) => {
     const tahan = r.hasil === 'Ditahan', nama = BAHAN[r.bahan].nama;
-    return { ...r, tgl: r.diperiksa || r.waktu ? new Date(r.diperiksa || r.waktu).toLocaleDateString('id-ID', { dateStyle: 'medium' }) : '-', status: r.ganti ? 'Sudah dicek ulang' : tahan ? 'Perlu cek ulang' : TAHAP[r.tahap], kg: ang(r.kg), nama, lokasi: r.lokasi || KOSONG_TEKS, icon: '#g-' + r.bahan, sudut: susun(i, log.length), cap: tahan ? '6px' : '99px', warna: tahan ? '#8F3407' : '#1F5A17', latar: tahan ? '#FDE3D2' : '#DFF0CC', buka: () => ubah({ screen: 'rinci', rinciId: r.id }) };
+    return { ...r, tgl: r.diperiksa || r.waktu ? new Date(r.diperiksa || r.waktu).toLocaleDateString('id-ID', { dateStyle: 'medium' }) : 'Contoh', status: r.ganti ? 'Sudah dicek ulang' : tahan ? 'Perlu cek ulang' : TAHAP[r.tahap], kg: ang(r.kg), nama, lokasi: r.lokasi || KOSONG_TEKS, icon: '#g-' + r.bahan, sudut: susun(i, log.length), cap: tahan ? '6px' : '99px', warna: tahan ? '#8F3407' : '#1F5A17', latar: tahan ? '#FDE3D2' : '#DFF0CC', buka: () => ubah({ screen: 'rinci', rinciId: r.id }) };
   });
   const rincian = (r) => {
     if (!r) return { id: 'Catatan', latar: '#A83A08', judul: '', hasil: 'Tidak ditemukan', ket: 'Catatan ini sudah dihapus.', kelompok: [] };
@@ -130,18 +130,18 @@
     return {
       langkah: tahan ? [] : OLAH.langkah(r.hasil.toLowerCase(), r.bahan, r.kondisi, r.kg),
       id: r.id, adaTitik: !!r.titik, tautPeta: r.titik ? `https://www.google.com/maps/search/?api=1&query=${r.titik.join(',')}` : '', latar: tahan ? '#A83A08' : '#1F5A17', judul: tahan ? 'Keputusan' : 'Rekomendasi', hasil: r.hasil,
-      ket: [tahan ? 'Skor tidak dihitung.' : r.stabil === null ? '' : `Menang di ${persen(r.stabil)} simulasi.`, r.aturan.includes('R4') ? 'Perlu uji logam berat.' : '', r.aturan.includes('R12') && r.hasil === 'Kompos' ? 'Tumpukannya harus panas.' : ''].filter(Boolean).join(' '),
+      ket: [tahan ? 'Belum boleh diolah.' : r.stabil === null ? '' : `Terbaik di ${persen(r.stabil)} hitungan.`, r.aturan.includes('R4') ? 'Perlu uji laboratorium.' : '', r.aturan.includes('R12') && r.hasil === 'Kompos' ? 'Tumpukannya harus panas.' : ''].filter(Boolean).join(' '),
       kelompok: [
-        { nama: 'Bahan', isi: [b('Jenis', BAHAN[r.bahan].nama), b('Lokasi', r.lokasi || KOSONG_TEKS), ...(r.titik ? [b('Koordinat', r.titik.join(', '))] : []), b('Berat', `${ang(r.kg)} kg`), ...(r.takar && r.takar.satuan !== 'kg' ? [b('Takaran', `${r.takar.n.toLocaleString('id-ID')} ${SATUAN[r.takar.satuan].teks}`)] : []), b('Kondisi', r.kondisi ? (r.kondisi === 'basah' ? 'Basah' : 'Kering') : KOSONG_TEKS), ...(r.hari ? [b('Perkiraan pengerjaan', `${r.hari} hari kerja`)] : []), ...(r.pengirim ? [b('Dikirim oleh', r.pengirim)] : []), ...(r.setuju ? [b('Disetujui', `${r.setuju.oleh}, ${waktuTeks(r.setuju.waktu)}`)] : []), b('Diperiksa', [r.petugas, r.diperiksa && new Date(r.diperiksa).toLocaleDateString('id-ID', { dateStyle: 'medium' })].filter(Boolean).join(', ') || KOSONG_TEKS), b('Dicatat', waktuTeks(r.waktu)), ...(r.diubah ? [b('Diubah', waktuTeks(r.diubah))] : []), ...(r.dari ? [b('Cek ulang dari', r.dari)] : [])] },
+        { nama: 'Bahan', isi: [b('Jenis', BAHAN[r.bahan].nama), b('Lokasi', r.lokasi || KOSONG_TEKS), ...(r.titik ? [b('Koordinat', r.titik.join(', '))] : []), b('Berat', `${ang(r.kg)} kg`), ...(r.takar && r.takar.satuan !== 'kg' ? [b('Takaran', `${r.takar.n.toLocaleString('id-ID')} ${SATUAN[r.takar.satuan].teks}`)] : []), b('Kondisi', r.kondisi ? (r.kondisi === 'basah' ? 'Basah' : 'Kering') : KOSONG_TEKS), ...(r.hari ? [b('Lama pengerjaan', `${r.hari} hari kerja`)] : []), ...(r.pengirim ? [b('Dikirim oleh', r.pengirim)] : []), ...(r.setuju ? [b('Disetujui', `${r.setuju.oleh}, ${waktuTeks(r.setuju.waktu)}`)] : []), b('Diperiksa', [r.petugas, r.diperiksa && new Date(r.diperiksa).toLocaleDateString('id-ID', { dateStyle: 'medium' })].filter(Boolean).join(', ') || KOSONG_TEKS), b('Dicatat', waktuTeks(r.waktu)), ...(r.diubah ? [b('Diubah', waktuTeks(r.diubah))] : []), ...(r.dari ? [b('Cek ulang dari', r.dari)] : [])] },
         { nama: 'Jawaban keamanan', isi: PERTANYAAN.filter((k) => !r.jawaban || r.jawaban[k]).map((k) => b(teksTanya(k, r.bahan), r.jawaban ? JAWAB[r.jawaban[k]] : KOSONG_TEKS)) },
-        { nama: 'Dasar keputusan', isi: [b('Kebutuhan taman', r.butuh ? BUTUH[r.butuh].nama : KOSONG_TEKS), b('Alat tersedia', r.alat ? Object.keys(NAMA_ALAT).filter((k) => r.alat[k]).map((k) => NAMA_ALAT[k]).join(', ') || 'Tidak ada' : KOSONG_TEKS), ...(r.setara ? [b('Hampir setara dengan', r.setara)] : []), ...(r.mutu ? [b('Lolos cek akhir', new Date(r.mutu).toLocaleDateString('id-ID', { dateStyle: 'medium' }))] : []), b('Aturan yang berlaku', r.aturan.join(', ') || (r.jawaban ? 'Tidak ada' : KOSONG_TEKS))] }
+        { nama: 'Alasan hasilnya', isi: [b('Kebutuhan taman', r.butuh ? BUTUH[r.butuh].nama : KOSONG_TEKS), b('Alat tersedia', r.alat ? Object.keys(NAMA_ALAT).filter((k) => r.alat[k]).map((k) => NAMA_ALAT[k]).join(', ') || 'Tidak ada' : KOSONG_TEKS), ...(r.setara ? [b('Hampir sama baik dengan', r.setara)] : []), ...(r.mutu ? [b('Lolos cek akhir', new Date(r.mutu).toLocaleDateString('id-ID', { dateStyle: 'medium' }))] : []), b('Aturan yang berlaku', r.aturan.join(', ') || (r.jawaban ? 'Tidak ada' : KOSONG_TEKS))] }
       ]
     };
   };
   // Tanda kutip di depan mencegah isi sel dijalankan sebagai rumus di Excel
   const sel = (v) => { if (typeof v === 'number') return String(v); const s = String(v ?? ''); return '"' + (/^[\s]*[=+\-@]/.test(s) ? "'" + s : s).replace(/"/g, '""') + '"'; };
   const unduh = (daftar = S.log, nama = 'riwayat-sera-kaltim') => {
-    const kolom = ['Nomor', 'Waktu', 'Bahan', 'Berat kg', 'Takaran', 'Lokasi', 'Lintang', 'Bujur', 'Kondisi', 'Kebutuhan taman', ...PERTANYAAN.map((k) => TANYA[k].teks), ...Object.values(NAMA_ALAT), 'Hasil', 'Menang simulasi persen', 'Aturan', 'Status', 'Petugas', 'Tanggal diperiksa', 'Cek ulang dari', 'Digantikan oleh', 'Hampir setara dengan', 'Lolos cek akhir', 'Perkiraan hari kerja', 'Disetujui oleh', 'Ada foto'];
+    const kolom = ['Nomor', 'Waktu', 'Bahan', 'Berat kg', 'Takaran', 'Lokasi', 'Lintang', 'Bujur', 'Kondisi', 'Kebutuhan taman', ...PERTANYAAN.map((k) => TANYA[k].teks), ...Object.values(NAMA_ALAT), 'Hasil', 'Menang simulasi persen', 'Aturan', 'Status', 'Petugas', 'Tanggal diperiksa', 'Cek ulang dari', 'Digantikan oleh', 'Hampir sama baik dengan', 'Lolos cek akhir', 'Perkiraan hari kerja', 'Disetujui oleh', 'Ada foto'];
     const baris = daftar.map((r) => [r.id, r.waktu, BAHAN[r.bahan].nama, r.kg, r.takar && `${r.takar.n} ${SATUAN[r.takar.satuan].teks}`, r.lokasi, r.titik && r.titik[0], r.titik && r.titik[1], r.kondisi, r.butuh && BUTUH[r.butuh].nama, ...PERTANYAAN.map((k) => r.jawaban && JAWAB[r.jawaban[k]]), ...Object.keys(NAMA_ALAT).map((k) => r.alat && (r.alat[k] ? 'Ada' : 'Tidak ada')), r.hasil, r.stabil, r.aturan.join(' '), r.ganti ? 'Sudah dicek ulang' : r.hasil === 'Ditahan' ? 'Perlu cek ulang' : TAHAP[r.tahap], r.petugas, r.diperiksa, r.dari, r.ganti, r.setara, r.mutu, r.hari, r.setuju && r.setuju.oleh, r.foto.awal || r.foto.akhir ? 'Ya' : 'Tidak']);
     const url = URL.createObjectURL(new Blob(['\ufeff' + [kolom, ...baris].map((x) => x.map(sel).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
     const a = Object.assign(document.createElement('a'), { href: url, download: nama + '.csv' });
@@ -217,14 +217,14 @@
   };
   const KAMUS = [
     ['Kompos', 'Pupuk dari daun dan rumput yang dibusukkan.'], ['Mulsa', 'Potongan bahan yang ditebar untuk menutup tanah.'],
-    ['Biochar', 'Arang dari bahan kayu untuk memperbaiki tanah. Dibuat dengan pemanasan minim udara (pirolisis).'],
-    ['Ditahan', 'Bahan dipisahkan dulu dan belum boleh diolah.'], ['Uji logam berat', 'Pemeriksaan laboratorium karena bahan dekat jalan bisa tercemar asap kendaraan.'],
-    ['Menang di 83% simulasi', 'Pilihan itu tetap terbaik di 830 dari 1.000 hitungan dengan angka yang diubah-ubah.'], ['Hampir setara', 'Dua olahan yang nilainya terlalu dekat untuk disebut satu pemenang. Kamu yang memilih.'], ['Kode R1, R2, dan seterusnya', 'Nomor aturan yang dipakai, supaya alasannya bisa dicek.']
+    ['Biochar', 'Arang dari bahan kayu untuk memperbaiki tanah. Dibuat dengan memanaskan kayu di alat tertutup, bukan dibakar terbuka.'],
+    ['Ditahan', 'Bahan dipisahkan dulu dan belum boleh diolah.'], ['Uji laboratorium', 'Pemeriksaan logam berat, karena bahan dekat jalan bisa tercemar asap kendaraan.'],
+    ['Terbaik di 83% hitungan', 'Aplikasi menghitung 1.000 kali dengan angka yang diubah-ubah. Pilihan itu terbaik di 830 hitungan.'], ['Hampir sama baik', 'Nilai dua olahan terlalu dekat, jadi petugas yang memilih.'], ['Kode R1, R2, dan seterusnya', 'Nomor aturan di catatan, supaya pengawas bisa mengecek alasannya.']
   ].map(([k, v]) => ({ k, v }));
   const LANGKAH_KENAL = [
     { judul: 'Catat bahannya', isi: 'Pilih jenisnya, tandai tempatnya di peta, lalu isi takarannya. Boleh pakai karung atau pikap.', gambar: 'gambar/pesut-1.webp', hewan: 'Pesut Mahakam, Kalimantan Timur', alt: 'Pesut Mahakam membawa keranjang berisi daun dan ranting' },
-    { judul: 'Jawab yang kamu lihat', isi: 'Hanya beberapa pertanyaan. Kalau ragu, pilih Tidak tahu. Bahan yang berisiko akan ditahan dulu.', gambar: 'gambar/komodo.svg', hewan: 'Komodo, Nusa Tenggara Timur', alt: 'Komodo memeriksa daun berbercak dengan kaca pembesar' },
-    { judul: 'Lihat olahannya', isi: 'Kompos, mulsa, atau biochar. Kamu juga bisa melihat alasannya.', gambar: 'gambar/bekantan.svg', hewan: 'Bekantan, Kalimantan', alt: 'Bekantan memeluk karung berisi kompos yang bertunas' },
+    { judul: 'Jawab yang terlihat', isi: 'Hanya beberapa pertanyaan. Kalau ragu, pilih Tidak tahu. Bahan yang berisiko akan ditahan dulu.', gambar: 'gambar/komodo.svg', hewan: 'Komodo, Nusa Tenggara Timur', alt: 'Komodo memeriksa daun berbercak dengan kaca pembesar' },
+    { judul: 'Lihat olahannya', isi: 'Kompos, mulsa, atau biochar. Alasannya juga bisa dilihat.', gambar: 'gambar/bekantan.svg', hewan: 'Bekantan, Kalimantan', alt: 'Bekantan memeluk karung berisi kompos yang bertunas' },
     { judul: 'Tempel paspornya', isi: 'Setiap catatan punya kode QR. Tempel di tumpukan, supaya siapa pun bisa mengecek asalnya.', gambar: 'gambar/cenderawasih.svg', hewan: 'Cenderawasih, Papua', alt: 'Cenderawasih di atas tumpukan ranting membawa kartu berkode QR' }
   ];
   const tutupKenalan = () => { try { localStorage.setItem(KENAL, '1'); } catch { /* tidak apa-apa */ } ubah({ kenalan: 0 }); };
@@ -238,9 +238,9 @@
     const h = putuskan(S), kg = kgDari(S), beratOk = beratSah(kg), lolos = h.status === 'lolos', j = jalurDari(S, h), lain = lolos && h.setara ? h.setara.find((x) => x !== j) : null;
     const hariJ = lolos ? hariDari(S, j) : null, cepat = hariJ > 1 ? OLAH.lebihCepat(h.layak, (x) => hariDari(S, x)) : null;
     const alasan = {
-      kompos: `${B.nama} ini lolos penyaringan, dan tempat pengomposan tersedia.`,
-      mulsa: kayu ? `${B.nama} bisa dicacah, lalu dipakai menutup tanah taman.` : `${B.nama} bisa ditebar untuk menutup tanah taman.`,
-      biochar: `${B.nama} cocok untuk pirolisis, dan alatnya tersedia.`
+      kompos: `Pupuk dari bahan yang dibusukkan. ${B.nama} ini aman, dan tempatnya ada.`,
+      mulsa: kayu ? `Penutup tanah taman. ${B.nama} ini tinggal dicacah lalu ditebar.` : `Penutup tanah taman. ${B.nama} ini tinggal ditebar.`,
+      biochar: `Arang untuk memperbaiki tanah. ${B.nama} ini cocok, dan alatnya ada.`
     };
     const tahanLangkah = h.status === 'ditahan' ? ['Beri tanda "ditahan" dan pisahkan dari bahan lain', ...h.sebab.map((x) => x.langkah)] : ['Simpan di tempat kering dan terpisah', 'Pinjam alat atau kirim ke fasilitas lain', 'Cek ulang setelah alat tersedia'];
     const skor = lolos ? h.peringkat.map((x) => ({ nama: JALUR[x.jalur], nilai: x.nilai, warna: WARNA[x.jalur], tebal: x.jalur === j ? '20px' : '12px' }))
@@ -264,7 +264,7 @@
       { nama: 'Keamanan', ket: ditahan ? 'Bahan ditahan' : amanLengkap ? 'Lolos' : `${aman} dari ${soalAman.length} dijawab`, beres: amanLengkap, bisa: sahBahan },
       { nama: 'Kebutuhan dan alat', ket: ditahan ? 'Tidak perlu diisi' : [S.butuh ? BUTUH[S.butuh].nama : 'Belum dipilih', alatAda.length ? 'alat: ' + alatAda.join(', ') : 'tanpa alat'].join(', '), beres: !ditahan && h.status !== 'belum', bisa: sahBahan && amanLengkap && !ditahan },
       { nama: 'Hasil', ket: h.status === 'belum' ? 'Muncul setelah lengkap' : lolos ? JALUR[j] : ditahan ? 'Ditahan' : 'Belum ada pilihan', beres: false, bisa: sahBahan && h.status !== 'belum' }
-    ].map((x, i) => { const on = i === ke; return { ...x, no: x.beres && !on ? '✓' : String(i + 1), aktif: on ? 'step' : 'false', mati: !x.bisa && !on, latar: on ? '#FFFFFF' : 'transparent', bulat: on ? '#F6CB62' : x.beres ? HIJAU : '#C9D3BC', angka: on || !x.beres ? TINTA : '#FFFFFF', buka: () => { if (on || !x.bisa) return; if (i === 3) bukaHasil(); else ubah({ screen: urut[i] }); } }; });
+    ].map((x, i) => { const on = i === ke; return { ...x, no: i === 1 && ditahan && !on ? '!' : x.beres && !on ? '✓' : String(i + 1), aktif: on ? 'step' : 'false', mati: !x.bisa && !on, latar: on ? '#FFFFFF' : 'transparent', bulat: on ? '#F6CB62' : i === 1 && ditahan ? '#B0400B' : x.beres ? HIJAU : '#C9D3BC', angka: on || !x.beres ? TINTA : '#FFFFFF', buka: () => { if (on || !x.bisa) return; if (i === 3) bukaHasil(); else ubah({ screen: urut[i] }); } }; });
 
     const semua = Object.keys(JALUR), n = menang(S.bahan, S.statButuh, semua), tabelStat = tengah(S.bahan, S.statButuh);
     const top = semua.reduce((a, x) => (n[x] > n[a] ? x : a), semua[0]);
@@ -278,7 +278,7 @@
     const baru = { screen: 'bahan', ...KOSONG };
 
     return {
-      isBeranda: beranda && !S.kenalan, isBahan: S.screen === 'bahan', isCek: S.screen === 'cek', isAlat: S.screen === 'alat', isHasil: S.screen === 'hasil', isKerja: kerja(), isRingkas: L && kerja(), tahapan,
+      isBeranda: beranda && !S.kenalan, isBahan: S.screen === 'bahan', isCek: S.screen === 'cek', isAlat: S.screen === 'alat', isHasil: S.screen === 'hasil', isKerja: kerja(), isRingkas: L && kerja(), isPojok: L && !S.kenalan && !beranda && !stat, tahapan,
       titikLangkah: [0, 1, 2].map((i) => ({ lebar: i === ke ? '30px' : '10px', warna: i <= ke ? HIJAU : '#BBD0A4' })), langkahKe: `Langkah ${ke + 1} dari 3`, isSamping: L && !(beranda && S.kenalan),
       sampingList: L ? menuSamping() : [], contoh, isStat: stat, isRiwayat: S.screen === 'riwayat', isRinci: S.screen === 'rinci' || S.screen === 'paspor', isLokasi: S.screen === 'lokasi', isPeta: petaS, isBantuan: S.screen === 'bantuan', kembali, isLaporan: S.screen === 'laporan', isAkun: S.screen === 'akun', keLaporan: set({ screen: 'laporan' }), keAkun: set({ screen: 'akun' }), adaServer: KIRIM.ada, gantiTema: () => { MALAM.ganti(); gambarUlang(); }, temaTeks: MALAM.gelap ? 'Mode terang' : 'Mode malam', temaGambar: MALAM.gelap ? 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19' : 'M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z',
       statusKirim: statusKirim(), ...dataLaporan(), ...dataAkun(), adaNav: !L && ((beranda && !S.kenalan) || stat || petaS),
@@ -286,14 +286,14 @@
       pegas: tenang ? 'none' : `border-radius 420ms ${PEGAS}, transform 420ms ${PEGAS}, background-color 180ms ease-out, color 180ms ease-out`,
       pegasLambat: tenang ? 'none' : `transform 750ms ${PEGAS}`, halus: tenang ? 'none' : 'width 450ms cubic-bezier(0.2, 0, 0, 1), flex-grow 450ms cubic-bezier(0.2, 0, 0, 1)',
       heroPutar: S.masuk ? 'none' : 'scale(0.35) rotate(-120deg)',
-      keBeranda: set({ screen: 'beranda' }), keBahan: set({ screen: 'bahan' }), keCek: set({ screen: 'cek' }), keStat: set({ screen: 'stat' }), mulai: () => { tunda = null; S = { ...S, ...KOSONG }; ubah(baru); },
+      keBeranda: set({ screen: 'beranda' }), keBahan: set({ screen: 'bahan' }), keCek: set({ screen: 'cek' }), keStat: set({ screen: 'stat' }), mulai: () => { tunda = null; S = { ...S, ...KOSONG, rincian: false }; ubah(baru); },
       lanjutCek: () => { if (lokasi && beratOk) ubah({ screen: 'cek' }); },
       lanjutAlat: () => { if (ditahan) bukaHasil(); else if (amanLengkap) ubah({ screen: 'alat' }); }, belumAman: !amanLengkap, teksAlat: !amanLengkap ? `Jawab semua dulu (${aman}/${soalAman.length})` : ditahan ? 'Lihat hasil' : 'Lanjut', latarAlat: amanLengkap ? HIJAU : '#C9D3BC', warnaAlat: amanLengkap ? '#FFFFFF' : '#3B4635',
       keHasil: bukaHasil, asalGelap: S.asal === 'tidak', ubahAsal: set({ asal: S.asal === 'tidak' ? 'ya' : 'tidak' }), sakelarAsal: sakelar(S.asal === 'tidak'), labelLokasi1: S.asal === 'tidak' ? 'Ditemukan di mana?' : 'Diambil dari mana?',
       lokasi: S.lokasi, ketikLokasi: (e) => ubah({ lokasi: e.target.value, menungguNama: false }), petunjukLokasi: S.menungguNama ? 'Mencari nama jalan...' : 'Nama taman atau jalan', belumBahan: !lokasi || !beratOk, ketikBerat: (e) => ubah({ berat: e.target.value }), ...dataBaru(kg), ...dataRiwayat(),
       petugas: S.petugas, ketikPetugas: (e) => ubah({ petugas: e.target.value }), tanggal: S.tanggal || hariIni(), hariIni: hariIni(), ketikTanggal: (e) => ubah({ tanggal: tanggalSah(e.target.value) || '' }),
       adaMode: !!(S.ubahId || S.ulangId), modeTeks: S.ubahId ? `Mengubah ${S.ubahId}` : `Cek ulang ${S.ulangId}`, modeKet: S.ubahId ? 'Hasilnya dihitung ulang dari jawaban baru.' : 'Jawab lagi pertanyaan yang tadi bermasalah.', batalMode: () => { const id = S.ubahId || S.ulangId; ubah({ ...selesaiIsian(), screen: 'rinci', rinciId: id }); },
-      takSimpan: !lokasi || !beratOk, teksSimpan: !lokasi ? 'Isi lokasinya dulu' : !kg ? 'Isi beratnya dulu' : !beratOk ? 'Berat paling banyak 5 ton' : S.ubahId ? 'Simpan perubahan' : 'Simpan dan buat paspor', latarSimpan: lokasi && beratOk ? HIJAU : '#C9D3BC', warnaSimpan: lokasi && beratOk ? '#FFFFFF' : '#3B4635',
+      takSimpan: !lokasi || !beratOk, teksSimpan: !lokasi ? 'Isi lokasinya dulu' : !kg ? 'Isi beratnya dulu' : !beratOk ? 'Berat paling banyak 5 ton' : S.ubahId ? 'Simpan perubahan' : 'Simpan catatan', latarSimpan: lokasi && beratOk ? HIJAU : '#C9D3BC', warnaSimpan: lokasi && beratOk ? '#FFFFFF' : '#3B4635',
       teksLanjut: !lokasi ? 'Isi lokasinya dulu' : !kg ? 'Isi beratnya dulu' : !beratOk ? 'Berat paling banyak 5 ton' : 'Lanjut cek keamanan', latarLanjut: lokasi && beratOk ? HIJAU : '#C9D3BC', warnaLanjut: lokasi && beratOk ? '#FFFFFF' : '#3B4635',
       belumLengkap: belum, teksHasil: belum ? (S.butuh ? 'Jawab soal tanahnya dulu' : 'Pilih kebutuhan tamannya dulu') : 'Lihat hasil', latarHasil: belum ? '#C9D3BC' : HIJAU, warnaHasil: belum ? '#3B4635' : '#FFFFFF',
       total: total.toLocaleString('id-ID'), diolah: diolah.toLocaleString('id-ID'), persenTeks: Math.round(bagian * 100) + '%', gel: gelombang(3 + bagian * 300), gelTrack: Math.min(303, 3 + bagian * 300 + 14).toFixed(0),
@@ -307,15 +307,15 @@
       riwayat: barisRiwayat(S.log.slice(0, 3)), jumlahRiwayat: S.log.length,
       keRiwayat: set({ screen: 'riwayat', yakin: false }), ...dataPaspor(),
       gagalSimpan: S.gagalSimpan, biasa: !S.yakin, yakinHapus: S.yakin, tanyaHapus: set({ yakin: true }), batalHapus: set({ yakin: false }), unduh: () => unduh(),
-      bisaReset: !contoh && !KIRIM.akun, reset: () => { tulis(null); FOTO.kosongkan().catch(() => {}); ubah({ log: CONTOH_SAH, yakin: false, gagalSimpan: false }); },
+      bisaHapusSemua: !contoh && !KIRIM.akun && !S.yakin, reset: () => { tulis(null); FOTO.kosongkan().catch(() => {}); ubah({ log: CONTOH_SAH, yakin: false, gagalSimpan: false }); },
       berat: S.berat, kurang: set({ berat: geser(S.berat, S.satuan, -1) }), tambah: set({ berat: geser(S.berat, S.satuan, 1) }),
       kondisiList: [['kering', 'Kering'], ['basah', 'Basah']].map(([k, nama], i) => ({ nama, bentuk: sambung(i, 2, S.kondisi === k), aktif: S.kondisi === k, pilih: set({ kondisi: k }), latar: S.kondisi === k ? HIJAU : DIAM, warna: S.kondisi === k ? '#FFFFFF' : TINTA })),
       ringkas: `${B.nama.toLowerCase()}${kg ? ' ' + kg.toLocaleString('id-ID') + ' kg' : ''}`, tanya: buatTanya(soalAman), tanyaTanah: S.pirolisis ? buatTanya(['tanah']) : [], butuhList: pilihButuh(S.butuh, 'butuh'), statButuhList: pilihButuh(S.statButuh, 'statButuh'),
-      alatList: Object.entries(NAMA_ALAT).map(([k, nama], i) => ({ nama: k === 'pencacah' && kayu ? 'Mesin pencacah yang muat bahannya' : nama, ada: S[k], ubah: set({ [k]: !S[k] }), sudut: susun(i, 3), kap: S['kap_' + k], tanyaKap: { pencacah: 'Sanggup mencacah berapa kg sehari?', komposter: 'Sanggup menampung berapa kg sehari?', pirolisis: 'Sanggup mengolah berapa kg sehari?' }[k], ketikKap: (e) => { if (/^\d{0,5}$/.test(e.target.value)) ubah({ ['kap_' + k]: e.target.value }); else gambarUlang(); }, sakelar: sakelar(S[k]) })),
+      alatList: Object.entries(NAMA_ALAT).map(([k, nama], i) => ({ nama, ket: k === 'pencacah' && kayu ? `Pastikan muat untuk ${B.nama.toLowerCase()} ini` : '', ada: S[k], ubah: set({ [k]: !S[k] }), sudut: susun(i, 3), kap: S['kap_' + k], tanyaKap: { pencacah: 'Sanggup mencacah', komposter: 'Sanggup menampung', pirolisis: 'Sanggup mengolah' }[k], ketikKap: (e) => { if (/^\d{0,5}$/.test(e.target.value)) ubah({ ['kap_' + k]: e.target.value }); else gambarUlang(); }, sakelar: sakelar(S[k]) })),
       lolos, tahan: !lolos, nomor: S.ubahId || nomor,
       juara: lolos ? { nama: JALUR[j], ukuran: j === 'mulsa' ? '3.625rem' : '2.8125rem', icon: '#g-' + j, alasan: alasan[j], langkah: OLAH.langkah(j, S.bahan, S.kondisi, kg) } : { nama: '', ukuran: '2.8125rem', icon: '#g-mulsa', alasan: '', langkah: [] },
-      teksStabil: !lolos ? '' : h.layak.length === 1 ? 'Satu-satunya pilihan yang memenuhi syarat' : lain ? `Hampir setara dengan ${JALUR[lain]}` : `Kestabilan ${h.stabil >= 80 ? 'tinggi' : h.stabil >= 60 ? 'sedang' : 'rendah'}, menang di ${persen(h.stabil)} simulasi`,
-      adaSetara: !!lain, setaraTeks: lain ? `Dari 1.000 simulasi, ${h.setara.map((x) => `${JALUR[x]} menang ${persen(h.persen[x])}`).join(' dan ')}. Pilih yang paling mungkin dikerjakan.` : '',
+      teksStabil: !lolos ? '' : h.layak.length === 1 ? 'Hanya ini yang bisa dikerjakan sekarang' : lain ? `Hampir sama baik dengan ${JALUR[lain]}` : `Terbaik di ${persen(h.stabil)} hitungan`,
+      adaSetara: !!lain, setaraTeks: lain ? 'Pilih yang paling mungkin dikerjakan di lapangan.' : '', setaraRinci: lain ? `Dari 1.000 hitungan, ${h.setara.map((x) => `${JALUR[x]} terbaik di ${persen(h.persen[x])}`).join(' dan ')}.` : '', tutupRinci: lolos && !L && !S.rincian, adaRinci: lolos && (L || !!S.rincian), bukaRinci: set({ rincian: true }),
       setaraList: lain ? h.setara.map((x, i) => { const on = x === j; return { nama: JALUR[x], icon: '#g-' + x, aktif: on, bentuk: sambung(i, 2, on), latar: on ? HIJAU : DIAM, warna: on ? '#FFFFFF' : TINTA, pilih: set({ pilihan: kunciPilihan(S, h.layak, x) }) }; }) : [],
       hariTeks: hariJ ? `Perlu kira-kira ${hariJ} hari kerja dengan alat yang ada.` : '', antreTeks: hariJ > 1 ? (cepat ? `${JALUR[cepat]} lebih cepat, kira-kira ${hariDari(S, cepat)} hari.` : 'Olah bertahap, dan simpan sisanya di tempat kering dan teduh.') : '',
       syarat: lolos ? OLAH.syarat(j, S.kondisi) : '',
@@ -403,7 +403,7 @@
       kartu: [{ k: 'Residu tercatat', v: kg(L.kg), s: `${L.n} tumpukan` }, { k: 'Bisa diolah', v: kg(L.olahKg), s: bagi(L.olahKg) }, { k: 'Sudah selesai diolah', v: kg(L.selesaiKg), s: bagi(L.selesaiKg) }, { k: 'Ditahan', v: kg(L.tahanKg), s: `${L.tahanN} tumpukan` }],
       tabel: [tabel('Menurut olahan', 'Olahan', L.jalur), tabel('Menurut bahan', 'Bahan', L.bahan.map((x) => ({ ...x, nama: BAHAN[x.nama].nama }))), tabel('Menurut lokasi', 'Lokasi', L.lokasi.slice(0, 15))].filter((t) => t.isi.length),
       catatan: [`Untuk SIPSN, semua residu di laporan ini masuk jenis Kayu, Ranting, dan Daun: ${ang(L.kg / 1000)} ton.`, L.kira ? `${L.kira} dari ${L.n} tumpukan beratnya masih perkiraan dari karung atau pikap.` : 'Semua berat diisi dalam kg atau ton.', L.uji ? `${L.uji} tumpukan dari tepi jalan perlu uji logam berat.` : '', `${L.foto} tumpukan punya foto${KIRIM.akun ? `, dan ${L.setuju} sudah disetujui pengawas` : ''}.`, S.log === CONTOH_SAH ? 'Ini masih data contoh.' : ''].filter(Boolean),
-      lebihLokasi: L.lokasi.length > 15 ? `Dan ${L.lokasi.length - 15} lokasi lain. Rinciannya ada di berkas CSV.` : '', dibuat: `Dibuat ${waktuTeks(new Date().toISOString())} dengan SERA-KALTIM.`, unit: S.unit, ketikUnit: (e) => ubah({ unit: e.target.value.slice(0, 80) }), cetak: () => window.print(), unduh: () => unduh(L.isi, 'laporan-sera-kaltim-' + bulan)
+      lebihLokasi: L.lokasi.length > 15 ? `Dan ${L.lokasi.length - 15} lokasi lain. Rinciannya ada di tabel unduhan.` : '', dibuat: `Dibuat ${waktuTeks(new Date().toISOString())} dengan SERA-KALTIM.`, unit: S.unit, ketikUnit: (e) => ubah({ unit: e.target.value.slice(0, 80) }), cetak: () => window.print(), unduh: () => unduh(L.isi, 'laporan-sera-kaltim-' + bulan)
     } };
   }
   const PERAN = { petugas: 'Petugas', pengawas: 'Pengawas', admin: 'Admin' };
@@ -434,13 +434,13 @@
     const milik = r && !luar && S.log !== CONTOH_SAH, tahan = r && r.hasil === 'Ditahan';
     const soal = milik && !tahan ? OLAH.cekSelesai(r.hasil.toLowerCase(), r.aturan) : [];
     const kelola = milik ? {
-      bisaKelola: true, fotoList: [['awal', 'Sebelum diolah'], ['akhir', 'Sesudah diolah']].map(([j, nama]) => ({ nama, alt: `Foto ${nama.toLowerCase()} ${r.id}`, url: S.fotoUrl[j] || '', ada: !!S.fotoUrl[j], tunggu: r.foto[j] && !S.fotoUrl[j], teks: r.foto[j] ? 'Ganti foto' : 'Ambil foto', pilih: pilihFoto(r, j) })), pesanFoto: S.pesanFoto,
+      bisaKelola: true, fotoList: [['awal', 'Sebelum diolah'], ['akhir', 'Sesudah diolah']].map(([j, nama]) => ({ nama, alt: `Foto ${nama.toLowerCase()} ${r.id}`, url: S.fotoUrl[j] || '', ada: !!S.fotoUrl[j], tunggu: r.foto[j] && !S.fotoUrl[j], teks: r.foto[j] ? 'Ganti foto' : 'Ambil foto', kelas: S.fotoUrl[j] ? 'foto-ganti' : 'foto-kosong', pilih: pilihFoto(r, j) })), pesanFoto: S.pesanFoto,
       bisaSetuju: !!(KIRIM.masukSah && KIRIM.akun.peran !== 'petugas' && !r.setuju), sudahSetuju: !!r.setuju, setujuTeks: r.setuju ? `Disetujui ${r.setuju.oleh}` : '', setujui: () => coba(async () => { await KIRIM.sinkron(); const h = await KIRIM.minta('POST', '/setujui', { id: r.id }); simpanLog((baca() || []).map((x) => (x.id === r.id ? { ...x, setuju: h.setuju } : x))); }), pesanSetuju: S.pesanAkun, bisaTahap: !tahan, bisaUlang: tahan && !r.ganti, sudahGanti: !!r.ganti, gantiTeks: `Sudah dicek ulang di ${r.ganti}`, bukaGanti: set({ screen: 'rinci', rinciId: r.ganti }), cekUlang: () => bukaIsian(r, true), ubahIni: () => bukaIsian(r, false), hapusIni: () => hapusCatatan(r.id),
       tahapList: Object.entries(TAHAP).map(([k, nama], i) => { const on = r.tahap === k; return { nama, aktif: on, bentuk: sambung(i, 3, on), latar: on ? HIJAU : DIAM, warna: on ? '#FFFFFF' : TINTA, pilih: () => (k !== 'selesai' ? (S = { ...S, akhir: null }, ubahCatatan(r.id, { tahap: k, mutu: null })) : on ? null : ubah({ akhir: S.akhir || [] })) }; }),
       cekAkhir: !!S.akhir && r.tahap !== 'selesai', akhirList: soal.map((teks, i) => ({ teks, ada: !!S.akhir && S.akhir.includes(i), ubah: () => { const a = S.akhir || []; ubah({ akhir: a.includes(i) ? a.filter((x) => x !== i) : [...a, i] }); } })), akhirBelum: !S.akhir || S.akhir.length < soal.length,
       tandaiSelesai: () => { if (!S.akhir || S.akhir.length < soal.length) return; S = { ...S, akhir: null }; ubahCatatan(r.id, { tahap: 'selesai', mutu: hariIni() }); }
     } : { bisaKelola: false };
-    return { ...kelola, rinci, adaLangkah: !!(rinci.langkah && rinci.langkah.length), adaQR: !!r, qr: r ? ingatQR.gambar : {}, dariLuar: luar, bagikan: () => bagikan(r), cetak: () => window.print(), bagiTeks: S.bagiTeks === 'baru' ? '' : S.bagiTeks, baruSimpan: S.bagiTeks === 'baru', labelBahan: r ? `${BAHAN[r.bahan].nama}, ${r.kg.toLocaleString('id-ID')} kg` : '', labelLokasi: r ? r.lokasi || KOSONG_TEKS : '' };
+    return { ...kelola, rinci, adaLangkah: !!(rinci.langkah && rinci.langkah.length), adaQR: !!r, qr: r ? ingatQR.gambar : {}, dariLuar: luar, bagikan: () => bagikan(r), cetak: () => window.print(), bagiTeks: S.bagiTeks === 'baru' ? '' : S.bagiTeks, baruSimpan: S.bagiTeks === 'baru', labelBahan: r ? `${BAHAN[r.bahan].nama}, ${r.kg.toLocaleString('id-ID')}\u00a0kg` : '', labelLokasi: r ? r.lokasi || KOSONG_TEKS : '' };
   }
   const opsiPeta = () => {
     if (S.screen === 'lokasi') return { jenis: 'pilih', tengah: S.bidik, zoom: S.titik || S.bidik !== PUSAT ? 17 : 14, tanda: [], geser: (t) => { if (S.screen === 'lokasi' && t.join() !== S.bidik.join()) { cariNama(t); ubah({ bidik: t }); } } };
